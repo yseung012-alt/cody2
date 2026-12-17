@@ -1,0 +1,14 @@
+
+[  {
+    "name": "Python Quiz Game",
+    "description": "Python을 활용하여 만든 퀴즈 게임 프로젝트입니다."
+  },
+  {
+    "name": "Mini NPU Simulator",
+    "description": "Python으로 구현한 간단한 NPU 시뮬레이터입니다."
+  },
+  {
+    "name": "My Portfolio",
+    "description": "HTML, CSS, JavaScript를 활용하여 제작 중인 포트폴리오입니다."
+  }
+]
