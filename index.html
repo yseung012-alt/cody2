@@ -2,10 +2,112 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <title>Hello, Portfolio</title>
+  <title>My Portfolio</title>
 </head>
 <body>
-  <h1>Hello, Portfolio!</h1>
-  <p>나의 첫 번째 웹사이트입니다.</p>
+  <header>
+    <nav>
+      <a href="#hero">MyName</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <section id="hero">
+      <h1>Hello, Portfolio!</h1>
+      <p>나의 첫 번째 웹사이트입니다.</p>
+      <a href="#projects">프로젝트 보기</a>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <p>안녕하세요. 저를 소개하는 공간입니다.</p>
+    </section>
+    
+    <section id="skills">
+      <h2>Skills & Competencies</h2>
+
+      <article>
+        <h3>Programming</h3>
+        <ul>
+          <li>Python</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Development Tools</h3>
+        <ul>
+          <li>Git & GitHub</li>
+          <li>Linux</li>
+          <li>VS Code</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Office & Business</h3>
+        <ul>
+          <li>Excel</li>
+          <li>PowerPoint</li>
+          <li>문서 작성 및 자료 정리</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Data & Work</h3>
+        <ul>
+          <li>데이터 정리 및 집계</li>
+          <li>업무 프로세스 이해</li>
+          <li>자료 분석 및 문제 해결</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+
+      <article>
+        <h3>Python Quiz Game</h3>
+        <p>Python을 활용하여 만든 퀴즈 게임 프로젝트입니다.</p>
+      </article>
+
+      <article>
+        <h3>Mini NPU Simulator</h3>
+        <p>Python으로 구현한 간단한 NPU 시뮬레이터입니다.</p>
+      </article>
+
+      <article>
+        <h3>My Portfolio</h3>
+        <p>HTML, CSS, JavaScript를 활용하여 제작 중인 포트폴리오입니다.</p>
+      </article>
+    </section>
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <p>저에 대해 더 궁금한 점이 있다면 연락해 주세요.</p>
+
+      <ul>
+        <li>
+          Email:
+          <a href="mailto:yseung012@gmail.com">yseung012@gmail.com</a>
+        </li>
+        <li>
+          GitHub:
+          <a href="https://github.com/yseung012-alt" target="_blank" rel="noopener noreferrer">
+            GitHub 프로필 바로가기
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 My Portfolio. All rights reserved.</p>
+  </footer>
 </body>
 </html>
