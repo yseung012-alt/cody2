@@ -68,7 +68,7 @@ async function loadGitHubProjects() {
       article.innerHTML = `
         <h3>${repository.name}</h3>
         <p>${repository.description || "프로젝트 설명이 없습니다."}</p>
-        <p>Language: ${repository.language || "미지정"}</p>
+        <p>Stars: ⭐ ${repository.stargazers_count}</p>
         <a href="${repository.html_url}" target="_blank" rel="noopener noreferrer">
           GitHub 저장소 보기
         </a>
