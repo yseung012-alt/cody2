@@ -257,3 +257,56 @@ footer {
 footer p {
   font-size: 14px;
 }
+/* Tablet */
+@media (max-width: 1024px) {
+  #skills article {
+    width: 45%;
+    margin: 1.5%;
+  }
+
+  #projects article {
+    width: 45%;
+    margin: 1.5%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  header {
+    padding: 20px 5%;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  #hero h1 {
+    font-size: 36px;
+  }
+
+  #skills,
+  #projects,
+  #about,
+  #contact {
+    padding: 60px 5%;
+  }
+
+  #skills article,
+  #projects article {
+    display: block;
+    width: 100%;
+    margin: 15px 0;
+  }
+
+  #contact ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
