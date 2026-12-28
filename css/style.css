@@ -399,6 +399,35 @@ nav ul li a:hover {
   background-color: var(--color-primary-hover);
 }
 
+/* 이메일 입력 검증 상태 */
+#contact-form .form-feedback {
+  min-height: 20px;
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+#contact-form .form-feedback.error {
+  color: #dc2626;
+}
+
+#contact-form .form-feedback.success {
+  color: #16a34a;
+}
+
+#contact-form input.is-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
+}
+
+/* 다크 모드 검증 메시지 */
+body.dark-mode #contact-form .form-feedback.error {
+  color: #f87171;
+}
+
+body.dark-mode #contact-form .form-feedback.success {
+  color: #4ade80;
+}
+
 /* ========================================
    10. Footer
 ======================================== */

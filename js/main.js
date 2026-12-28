@@ -26,13 +26,25 @@ async function loadProjects() {
 
     var projectList = document.querySelector("#project-list");
 
+    // 데이터가 없는 경우
     if (projects.length === 0) {
       projectList.textContent = "등록된 프로젝트가 없습니다.";
       return;
     }
 
-    // map(): 프로젝트 데이터를 HTML 카드 요소 배열로 변환
-    var projectCards = projects.map((project) => {
+    // filter(): 이름과 설명이 모두 있는 프로젝트만 선별
+    var validProjects = projects.filter((project) => {
+      return project.name && project.description;
+    });
+
+    // 조건에 맞는 프로젝트가 없는 경우
+    if (validProjects.length === 0) {
+      projectList.textContent = "표시할 수 있는 프로젝트가 없습니다.";
+      return;
+    }
+
+    // map(): 선별된 프로젝트 데이터를 HTML 카드 요소로 변환
+    var projectCards = validProjects.map((project) => {
       var article = document.createElement("article");
 
       article.innerHTML = `
@@ -130,17 +142,72 @@ loadGitHubProjects();
 // 4. 문의 폼 입력 검증
 // ========================================
 
-var contactForm = document.querySelector("#contact-form");
+// ========================================
+// 4. 문의 폼 입력 검증
+// ========================================
 
+var contactForm = document.querySelector("#contact-form");
+var emailInput = document.querySelector("#email");
+var emailFeedback = document.querySelector("#email-feedback");
+
+// 이메일 형식 검사 및 입력 상태 안내
+function validateEmail() {
+  var email = emailInput.value.trim();
+
+  emailFeedback.classList.remove("error", "success");
+  emailInput.classList.remove("is-invalid");
+
+  if (email === "") {
+    emailFeedback.textContent = "이메일을 입력해 주세요.";
+    emailFeedback.classList.add("error");
+    emailInput.setAttribute("aria-invalid", "true");
+    return false;
+  }
+
+  if (!emailInput.validity.valid) {
+    emailFeedback.textContent = "올바른 이메일 형식으로 입력해 주세요.";
+    emailFeedback.classList.add("error");
+    emailInput.classList.add("is-invalid");
+    emailInput.setAttribute("aria-invalid", "true");
+    return false;
+  }
+
+  emailFeedback.textContent = "사용 가능한 이메일 형식입니다.";
+  emailFeedback.classList.add("success");
+  emailInput.setAttribute("aria-invalid", "false");
+
+  return true;
+}
+
+// 이메일 입력 중 실시간 검사
+emailInput.addEventListener("input", validateEmail);
+
+// 폼 제출 시 전체 입력값 검사
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   var name = document.querySelector("#name").value.trim();
-  var email = document.querySelector("#email").value.trim();
+  var email = emailInput.value.trim();
   var message = document.querySelector("#message").value.trim();
+
+  var isEmailValid = validateEmail();
 
   if (name === "" || email === "" || message === "") {
     alert("모든 항목을 입력해 주세요.");
+
+    if (name === "") {
+      document.querySelector("#name").focus();
+    } else if (email === "") {
+      emailInput.focus();
+    } else if (message === "") {
+      document.querySelector("#message").focus();
+    }
+
+    return;
+  }
+
+  if (!isEmailValid) {
+    emailInput.focus();
     return;
   }
 
@@ -149,6 +216,11 @@ contactForm.addEventListener("submit", (event) => {
   );
 
   contactForm.reset();
+
+  emailFeedback.textContent = "";
+  emailFeedback.classList.remove("error", "success");
+  emailInput.classList.remove("is-invalid");
+  emailInput.setAttribute("aria-invalid", "false");
 });
 
 
