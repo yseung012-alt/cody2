@@ -58,8 +58,6 @@ async function loadGitHubProjects() {
       githubProjectList.textContent = "등록된 GitHub 저장소가 없습니다.";
       return;
     }
-
-    // 로딩 메시지 제거
     githubProjectList.textContent = "";
 
     repositories.forEach((repository) => {
@@ -75,11 +73,24 @@ async function loadGitHubProjects() {
       `;
 
       githubProjectList.appendChild(article);
+    });  } catch (error) {
+    console.error("GitHub 프로젝트 로딩 오류:", error);
+
+    githubProjectList.textContent =
+      "GitHub 저장소를 불러오지 못했습니다.";
+
+    // 재시도 버튼 생성
+    const retryButton = document.createElement("button");
+
+    retryButton.textContent = "다시 시도";
+    retryButton.type = "button";
+    retryButton.classList.add("retry-button");
+
+    retryButton.addEventListener("click", () => {
+      loadGitHubProjects();
     });
 
-  } catch (error) {
-    githubProjectList.textContent = "GitHub 저장소를 불러오지 못했습니다.";
-    console.error("GitHub 프로젝트 로딩 오류:", error);
+    githubProjectList.appendChild(retryButton);
   }
 }
 
@@ -146,4 +157,23 @@ const observer = new IntersectionObserver((entries) => {
 
 sections.forEach((section) => {
   observer.observe(section);
+});
+
+// 스크롤 위치에 따라 헤더와 버튼 표시
+const header = document.querySelector("header");
+const backToTopButton = document.querySelector("#back-to-top");
+
+window.addEventListener("scroll", () => {
+  const isScrolled = window.scrollY > 50;
+
+  header.classList.toggle("scrolled", isScrolled);
+  backToTopButton.classList.toggle("visible", isScrolled);
+});
+
+// 버튼을 누르면 페이지 맨 위로 이동
+backToTopButton.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 });
