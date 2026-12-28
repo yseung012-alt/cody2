@@ -1,6 +1,24 @@
 
 /* ========================================
-   1. 기본 설정
+   1. 공통 변수
+======================================== */
+
+:root {
+  --color-text: #333333;
+  --color-background: #f5f7fa;
+  --color-white: #ffffff;
+  --color-heading: #1e293b;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-muted: #475569;
+  --color-border: #e5e7eb;
+
+  --spacing-section: 60px;
+  --spacing-card: 24px;
+}
+
+/* ========================================
+   2. 기본 설정
 ======================================== */
 
 * {
@@ -16,8 +34,8 @@ html {
 body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
-  color: #333333;
-  background-color: #f5f7fa;
+  color: var(--color-text);
+  background-color: var(--color-background);
 }
 
 a {
@@ -29,61 +47,84 @@ ul {
   list-style: none;
 }
 
-
 /* ========================================
-   2. Header 및 Navigation
+   3. Header 및 Navigation
+   모바일 기본 스타일
 ======================================== */
 
 header {
-  background-color: #ffffff;
-  padding: 20px 8%;
-  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 5%;
+  background-color: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  transition: padding 0.3s, box-shadow 0.3s;
 }
 
 nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
 }
 
 nav > a {
-  font-size: 24px;
+  margin-right: auto;
+  font-size: 22px;
   font-weight: bold;
-  color: #1e293b;
+  color: var(--color-heading);
 }
 
 nav ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
+  padding: 20px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+nav ul.active {
   display: flex;
-  gap: 30px;
 }
 
 nav ul li a {
-  color: #475569;
+  color: var(--color-muted);
   font-weight: 500;
   transition: color 0.3s;
 }
 
 nav ul li a:hover {
-  color: #2563eb;
+  color: var(--color-primary);
 }
 
-/* 햄버거 메뉴 버튼 */
 #menu-toggle {
-  display: none;
+  display: block;
+  order: 3;
+  margin-left: 12px;
   font-size: 28px;
   background: none;
   border: none;
   cursor: pointer;
 }
 
-/* 다크 모드 버튼 */
 #theme-toggle {
+  order: 2;
+  margin-left: 12px;
   cursor: pointer;
 }
 
-
 /* ========================================
-   3. Hero Section
+   4. Hero Section
 ======================================== */
 
 #hero {
@@ -92,92 +133,92 @@ nav ul li a:hover {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 80px 15px;
   text-align: center;
-  padding: 80px 20px;
   background-color: #eaf1fb;
 }
 
 #hero h1 {
-  font-size: 48px;
-  color: #1e293b;
   margin-bottom: 20px;
+  padding: 0 10px;
+  font-size: 32px;
+  color: var(--color-heading);
+  word-break: keep-all;
 }
 
 #hero p {
-  font-size: 18px;
-  color: #475569;
   margin-bottom: 30px;
+  font-size: 16px;
+  color: var(--color-muted);
+  word-break: keep-all;
 }
 
 #hero a {
   display: inline-block;
   padding: 12px 28px;
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   border-radius: 6px;
   font-weight: bold;
   transition: background-color 0.3s;
 }
 
 #hero a:hover {
-  background-color: #1d4ed8;
+  background-color: var(--color-primary-hover);
 }
 
-
 /* ========================================
-   4. About Section
+   5. About Section
 ======================================== */
 
 #about {
-  padding: 80px 8%;
-  background-color: #ffffff;
+  padding: var(--spacing-section) 5%;
+  background-color: var(--color-white);
   text-align: center;
 }
 
 #about h2 {
-  font-size: 32px;
-  color: #1e293b;
   margin-bottom: 20px;
+  font-size: 28px;
+  color: var(--color-heading);
 }
 
 #about p {
-  max-width: 1050px;
   width: 100%;
+  max-width: 1050px;
   margin: 0 auto 24px;
-  padding: 0 20px;
-  font-size: 18px;
+  padding: 0 10px;
+  font-size: 16px;
   line-height: 1.9;
   text-align: center;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
-
 /* ========================================
-   5. Skills Section
+   6. Skills Section
 ======================================== */
 
 #skills {
-  padding: 80px 8%;
-  background-color: #f5f7fa;
+  padding: var(--spacing-section) 5%;
+  background-color: var(--color-background);
   text-align: center;
 }
 
 #skills h2 {
-  font-size: 32px;
-  color: #1e293b;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: var(--color-heading);
 }
 
 #skills article {
-  display: inline-block;
-  vertical-align: top;
-  width: 22%;
-  min-height: 220px;
-  margin: 1%;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 15px 0;
   padding: 25px 20px;
-  background-color: #ffffff;
-  border: 1px solid #e5e7eb;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   text-align: left;
   transition: transform 0.3s, box-shadow 0.3s;
@@ -189,9 +230,9 @@ nav ul li a:hover {
 }
 
 #skills article h3 {
-  font-size: 19px;
-  color: #2563eb;
   margin-bottom: 15px;
+  font-size: 19px;
+  color: var(--color-primary);
 }
 
 #skills article ul {
@@ -201,36 +242,34 @@ nav ul li a:hover {
 }
 
 #skills article li {
-  color: #475569;
+  color: var(--color-muted);
   font-size: 15px;
 }
 
-
 /* ========================================
-   6. Projects Section
+   7. Projects Section
 ======================================== */
 
 #projects {
-  padding: 80px 8%;
-  background-color: #ffffff;
+  padding: var(--spacing-section) 5%;
+  background-color: var(--color-white);
   text-align: center;
 }
 
 #projects h2 {
-  font-size: 32px;
-  color: #1e293b;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: var(--color-heading);
 }
 
 #projects article {
-  display: inline-block;
-  vertical-align: top;
-  width: 30%;
-  min-height: 180px;
-  margin: 1%;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 15px 0;
   padding: 30px 25px;
   background-color: #f8fafc;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   text-align: left;
   transition: transform 0.3s, box-shadow 0.3s;
@@ -242,83 +281,82 @@ nav ul li a:hover {
 }
 
 #projects article h3 {
-  font-size: 20px;
-  color: #2563eb;
   margin-bottom: 15px;
+  font-size: 20px;
+  color: var(--color-primary);
 }
 
 #projects article p {
-  color: #475569;
+  color: var(--color-muted);
   font-size: 15px;
   line-height: 1.7;
 }
 
-
 /* ========================================
-   7. Contact Section
+   8. Contact Section
 ======================================== */
 
 #contact {
-  padding: 80px 8%;
-  background-color: #f5f7fa;
+  padding: var(--spacing-section) 5%;
+  background-color: var(--color-background);
   text-align: center;
 }
 
 #contact h2 {
-  font-size: 36px;
-  color: #1e293b;
   margin-bottom: 20px;
+  font-size: 30px;
+  color: var(--color-heading);
 }
 
 #contact p {
-  color: #475569;
-  font-size: 16px;
   margin-bottom: 16px;
+  color: var(--color-muted);
+  font-size: 16px;
 }
 
 #contact ul {
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 30px;
+  gap: 15px;
 }
 
 #contact li {
-  color: #475569;
+  color: var(--color-muted);
 }
 
 #contact a {
-  color: #2563eb;
+  color: var(--color-primary);
   font-weight: 600;
   transition: color 0.3s;
 }
 
 #contact a:hover {
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
-
 /* ========================================
-   8. Contact Form
+   9. Contact Form
 ======================================== */
 
 #contact-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
   max-width: 520px;
   margin: 30px auto 0;
-  padding: 30px;
-  background-color: #ffffff;
+  padding: 20px;
+  background-color: var(--color-white);
   border-radius: 14px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
   text-align: left;
 }
 
 #contact-form label {
-  font-weight: 600;
   margin-top: 8px;
+  font-weight: 600;
 }
 
 #contact-form input,
@@ -339,7 +377,7 @@ nav ul li a:hover {
 #contact-form input:focus,
 #contact-form textarea:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
@@ -347,8 +385,8 @@ nav ul li a:hover {
   width: 100%;
   padding: 14px;
   margin-top: 12px;
-  background-color: #2563eb;
-  color: #ffffff;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   border: none;
   border-radius: 7px;
   font-size: 16px;
@@ -358,18 +396,17 @@ nav ul li a:hover {
 }
 
 #contact-form button:hover {
-  background-color: #1d4ed8;
+  background-color: var(--color-primary-hover);
 }
 
-
 /* ========================================
-   9. Footer
+   10. Footer
 ======================================== */
 
 footer {
-  padding: 25px 8%;
-  background-color: #1e293b;
-  color: #ffffff;
+  padding: 25px 5%;
+  background-color: var(--color-heading);
+  color: var(--color-white);
   text-align: center;
 }
 
@@ -377,9 +414,8 @@ footer p {
   font-size: 14px;
 }
 
-
 /* ========================================
-   10. Scroll Animation
+   11. Scroll Animation
 ======================================== */
 
 section {
@@ -393,261 +429,9 @@ section.show {
   transform: translateY(0);
 }
 
-
 /* ========================================
-   11. Tablet Responsive
+   12. Scroll Header
 ======================================== */
-
-@media (max-width: 1024px) {
-  #skills article,
-  #projects article {
-    width: 45%;
-    margin: 1.5%;
-  }
-}
-
-
-/* ========================================
-   12. Mobile Responsive
-======================================== */
-
-@media (max-width: 768px) {
-
-  /* 모바일 헤더 */
-  header {
-    padding: 20px 5%;
-  }
-
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-    text-align: left;
-  }
-
-  nav > a {
-    margin-right: auto;
-  }
-
-  #theme-toggle {
-    order: 2;
-    margin-left: 12px;
-  }
-
-  #menu-toggle {
-    display: block;
-    order: 3;
-    margin-left: 12px;
-  }
-
-  /* 모바일 메뉴 */
-  nav ul {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 10;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    gap: 15px;
-    padding: 20px;
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  }
-
-  nav ul.active {
-    display: flex;
-  }
-
-  /* 모바일 메인 소개 */
-  #hero {
-    padding: 80px 15px;
-  }
-
-  #hero h1 {
-    font-size: 32px;
-    padding: 0 10px;
-    word-break: keep-all;
-  }
-
-  #hero p {
-    font-size: 16px;
-    word-break: keep-all;
-  }
-
-  /* 모바일 섹션 */
-  #skills,
-  #projects,
-  #about,
-  #contact {
-    padding: 60px 5%;
-  }
-
-  #skills article,
-  #projects article {
-    display: block;
-    width: 100%;
-    margin: 15px 0;
-  }
-
-  #contact ul {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  #contact-form {
-    padding: 20px;
-  }
-}
-
-
-/* ========================================
-   13. Dark Mode
-======================================== */
-
-body.dark-mode {
-  background-color: #1e1e1e;
-  color: #f5f5f5;
-}
-
-/* 헤더 */
-body.dark-mode header {
-  background-color: #2d2d2d;
-  border-bottom-color: #444444;
-}
-
-body.dark-mode nav > a,
-body.dark-mode nav ul li a {
-  color: #f5f5f5;
-}
-
-/* 모바일 메뉴 */
-body.dark-mode nav ul {
-  background-color: #2d2d2d;
-  border-color: #444444;
-}
-
-/* 햄버거 버튼 */
-body.dark-mode #menu-toggle {
-  color: #f5f5f5;
-}
-
-/* 다크 모드 버튼 */
-body.dark-mode #theme-toggle {
-  color: #f5f5f5;
-  background-color: #444444;
-  border: 1px solid #666666;
-}
-
-/* 섹션 배경 */
-body.dark-mode #hero {
-  background-color: #252f3d;
-}
-
-body.dark-mode #about,
-body.dark-mode #projects {
-  background-color: #1e1e1e;
-}
-
-body.dark-mode #skills,
-body.dark-mode #contact {
-  background-color: #252525;
-}
-
-/* 제목 */
-body.dark-mode #hero h1,
-body.dark-mode #about h2,
-body.dark-mode #skills h2,
-body.dark-mode #projects h2,
-body.dark-mode #contact h2 {
-  color: #f5f5f5;
-}
-
-/* 본문 */
-body.dark-mode #hero p,
-body.dark-mode #about p,
-body.dark-mode #skills article li,
-body.dark-mode #projects article p,
-body.dark-mode #contact p,
-body.dark-mode #contact li {
-  color: #d1d5db;
-}
-
-/* 카드 */
-body.dark-mode #skills article,
-body.dark-mode #projects article {
-  background-color: #333333;
-  border-color: #444444;
-}
-
-body.dark-mode #skills article h3,
-body.dark-mode #projects article h3 {
-  color: #8ab4f8;
-}
-
-/* 연락처 링크 */
-body.dark-mode #contact a {
-  color: #8ab4f8;
-}
-
-/* 문의 양식 */
-body.dark-mode #contact-form {
-  background-color: #333333;
-}
-
-body.dark-mode #contact-form label {
-  color: #f5f5f5;
-}
-
-body.dark-mode #contact-form input,
-body.dark-mode #contact-form textarea {
-  background-color: #252525;
-  color: #f5f5f5;
-  border-color: #555555;
-}
-
-/* 푸터 */
-body.dark-mode footer {
-  background-color: #111827;
-  color: #f5f5f5;}
-@media (max-width: 768px) {
-  header nav {
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    text-align: left !important;
-    width: 100% !important;
-  }
-
-  header nav > a:first-child {
-    margin-right: auto !important;
-    text-align: left !important;
-  }
-
-  header nav #theme-toggle {
-    margin-left: 12px !important;
-    order: 2 !important;
-  }
-
-  header nav #menu-toggle {
-    display: block !important;
-    margin-left: 12px !important;
-    order: 3 !important;
-  }
-}
-
-/* 스크롤 시 헤더 스타일 변경 */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  transition: padding 0.3s, box-shadow 0.3s;
-}
 
 header.scrolled {
   padding-top: 12px;
@@ -655,18 +439,21 @@ header.scrolled {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* 맨 위로 이동 버튼 */
+/* ========================================
+   13. Back To Top Button
+======================================== */
+
 #back-to-top {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 16px;
+  bottom: 16px;
   z-index: 99;
   width: 48px;
   height: 48px;
   border: none;
   border-radius: 50%;
-  background-color: #2563eb;
-  color: white;
+  background-color: var(--color-primary);
+  color: var(--color-white);
   font-size: 24px;
   cursor: pointer;
   opacity: 0;
@@ -682,7 +469,107 @@ header.scrolled {
 }
 
 #back-to-top:hover {
-  background-color: #1d4ed8;
+  background-color: var(--color-primary-hover);
+}
+
+/* ========================================
+   14. Dark Mode
+======================================== */
+
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+}
+
+body.dark-mode header {
+  background-color: #2d2d2d;
+  border-bottom-color: #444444;
+}
+
+body.dark-mode nav > a,
+body.dark-mode nav ul li a {
+  color: #f5f5f5;
+}
+
+body.dark-mode nav ul {
+  background-color: #2d2d2d;
+  border-color: #444444;
+}
+
+body.dark-mode #menu-toggle {
+  color: #f5f5f5;
+}
+
+body.dark-mode #theme-toggle {
+  color: #f5f5f5;
+  background-color: #444444;
+  border: 1px solid #666666;
+}
+
+body.dark-mode #hero {
+  background-color: #252f3d;
+}
+
+body.dark-mode #about,
+body.dark-mode #projects {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode #skills,
+body.dark-mode #contact {
+  background-color: #252525;
+}
+
+body.dark-mode #hero h1,
+body.dark-mode #about h2,
+body.dark-mode #skills h2,
+body.dark-mode #projects h2,
+body.dark-mode #contact h2 {
+  color: #f5f5f5;
+}
+
+body.dark-mode #hero p,
+body.dark-mode #about p,
+body.dark-mode #skills article li,
+body.dark-mode #projects article p,
+body.dark-mode #contact p,
+body.dark-mode #contact li {
+  color: #d1d5db;
+}
+
+body.dark-mode #skills article,
+body.dark-mode #projects article {
+  background-color: #333333;
+  border-color: #444444;
+}
+
+body.dark-mode #skills article h3,
+body.dark-mode #projects article h3 {
+  color: #8ab4f8;
+}
+
+body.dark-mode #contact a {
+  color: #8ab4f8;
+}
+
+body.dark-mode #contact-form {
+  background-color: #333333;
+}
+
+body.dark-mode #contact-form label {
+  color: #f5f5f5;
+}
+
+body.dark-mode #contact-form input,
+body.dark-mode #contact-form textarea {
+  background-color: #252525;
+  color: #f5f5f5;
+  border-color: #555555;
+}
+
+body.dark-mode footer {
+  background-color: #111827;
+  color: #f5f5f5;
 }
 
 body.dark-mode #back-to-top {
@@ -690,14 +577,105 @@ body.dark-mode #back-to-top {
   color: #1e293b;
 }
 
-/* 모바일 화면 */
-@media (max-width: 768px) {
-  header.scrolled {
-    padding: 12px 5%;
+/* ========================================
+   15. Tablet: 769px 이상
+======================================== */
+
+@media (min-width: 769px) {
+  :root {
+    --spacing-section: 80px;
+  }
+
+  header {
+    padding: 20px 8%;
+  }
+
+  nav > a {
+    font-size: 24px;
+  }
+
+  nav ul {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    gap: 30px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  #menu-toggle {
+    display: none;
+  }
+
+  #hero {
+    padding: var(--spacing-section) 20px;
+  }
+
+  #hero h1 {
+    font-size: 42px;
+  }
+
+  #hero p {
+    font-size: 18px;
+  }
+
+  #about,
+  #skills,
+  #projects,
+  #contact {
+    padding: var(--spacing-section) 8%;
+  }
+
+  #about h2,
+  #skills h2,
+  #projects h2 {
+    font-size: 32px;
+  }
+
+  #skills article,
+  #projects article {
+    display: inline-block;
+    vertical-align: top;
+    width: 45%;
+    margin: 1.5%;
+  }
+
+  #contact ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  #contact-form {
+    padding: 30px;
   }
 
   #back-to-top {
-    right: 16px;
-    bottom: 16px;
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+/* ========================================
+   16. Desktop: 1025px 이상
+======================================== */
+
+@media (min-width: 1025px) {
+  #hero h1 {
+    font-size: 48px;
+  }
+
+  #skills article {
+    width: 22%;
+    margin: 1%;
+  }
+
+  #projects article {
+    width: 30%;
+    margin: 1%;
   }
 }

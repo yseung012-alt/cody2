@@ -1,4 +1,19 @@
 
+// ========================================
+// 1. 사이트 상태 관리 객체
+// ========================================
+
+var STATE = {
+  theme: localStorage.getItem("theme") || "light",
+  menuOpen: false,
+  isScrolled: false
+};
+
+
+// ========================================
+// 2. 로컬 프로젝트 불러오기
+// ========================================
+
 async function loadProjects() {
   try {
     var response = await fetch("data/projects.json");
@@ -16,7 +31,8 @@ async function loadProjects() {
       return;
     }
 
-    projects.forEach((project) => {
+    // map(): 프로젝트 데이터를 HTML 카드 요소 배열로 변환
+    var projectCards = projects.map((project) => {
       var article = document.createElement("article");
 
       article.innerHTML = `
@@ -24,6 +40,11 @@ async function loadProjects() {
         <p>${project.description}</p>
       `;
 
+      return article;
+    });
+
+    // forEach(): 생성된 카드를 화면에 추가
+    projectCards.forEach((article) => {
       projectList.appendChild(article);
     });
 
@@ -33,6 +54,11 @@ async function loadProjects() {
 }
 
 loadProjects();
+
+
+// ========================================
+// 3. GitHub 저장소 불러오기
+// ========================================
 
 async function loadGitHubProjects() {
   var githubProjectList = document.querySelector(
@@ -58,6 +84,7 @@ async function loadGitHubProjects() {
       githubProjectList.textContent = "등록된 GitHub 저장소가 없습니다.";
       return;
     }
+
     githubProjectList.textContent = "";
 
     repositories.forEach((repository) => {
@@ -73,7 +100,9 @@ async function loadGitHubProjects() {
       `;
 
       githubProjectList.appendChild(article);
-    });  } catch (error) {
+    });
+
+  } catch (error) {
     console.error("GitHub 프로젝트 로딩 오류:", error);
 
     githubProjectList.textContent =
@@ -96,6 +125,11 @@ async function loadGitHubProjects() {
 
 loadGitHubProjects();
 
+
+// ========================================
+// 4. 문의 폼 입력 검증
+// ========================================
+
 var contactForm = document.querySelector("#contact-form");
 
 contactForm.addEventListener("submit", (event) => {
@@ -110,40 +144,62 @@ contactForm.addEventListener("submit", (event) => {
     return;
   }
 
-  alert(`${name}님, 입력이 정상적으로 확인되었습니다.\n현재는 실제 메시지가 전송되지 않습니다.`);
+  alert(
+    `${name}님, 입력이 정상적으로 확인되었습니다.\n현재는 실제 메시지가 전송되지 않습니다.`
+  );
 
   contactForm.reset();
 });
 
+
+// ========================================
+// 5. 다크 모드
+// ========================================
+
 var themeToggle = document.querySelector("#theme-toggle");
 
-// 저장된 테마 불러오기
-var savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "dark") {
+// 저장된 테마 상태 적용
+if (STATE.theme === "dark") {
   document.body.classList.add("dark-mode");
   themeToggle.textContent = "라이트 모드";
+} else {
+  document.body.classList.remove("dark-mode");
+  themeToggle.textContent = "다크 모드";
 }
 
 // 버튼 클릭 이벤트
 themeToggle.addEventListener("click", () => {
-  document.body.classList.toggle("dark-mode");
+  STATE.theme = STATE.theme === "dark" ? "light" : "dark";
 
-  if (document.body.classList.contains("dark-mode")) {
-    localStorage.setItem("theme", "dark");
-    themeToggle.textContent = "라이트 모드";
-  } else {
-    localStorage.setItem("theme", "light");
-    themeToggle.textContent = "다크 모드";
-  }
+  document.body.classList.toggle(
+    "dark-mode",
+    STATE.theme === "dark"
+  );
+
+  localStorage.setItem("theme", STATE.theme);
+
+  themeToggle.textContent =
+    STATE.theme === "dark" ? "라이트 모드" : "다크 모드";
 });
+
+
+// ========================================
+// 6. 모바일 메뉴
+// ========================================
 
 var menuToggle = document.querySelector("#menu-toggle");
 var navMenu = document.querySelector("#nav-menu");
 
 menuToggle.addEventListener("click", () => {
-  navMenu.classList.toggle("active");
+  STATE.menuOpen = !STATE.menuOpen;
+
+  navMenu.classList.toggle("active", STATE.menuOpen);
 });
+
+
+// ========================================
+// 7. 스크롤 애니메이션
+// ========================================
 
 var sections = document.querySelectorAll("section");
 
@@ -159,18 +215,26 @@ sections.forEach((section) => {
   observer.observe(section);
 });
 
-// 스크롤 위치에 따라 헤더와 버튼 표시
+
+// ========================================
+// 8. 스크롤 위치에 따른 헤더와 버튼 표시
+// ========================================
+
 var header = document.querySelector("header");
 var backToTopButton = document.querySelector("#back-to-top");
 
 window.addEventListener("scroll", () => {
-  var isScrolled = window.scrollY > 50;
+  STATE.isScrolled = window.scrollY > 50;
 
-  header.classList.toggle("scrolled", isScrolled);
-  backToTopButton.classList.toggle("visible", isScrolled);
+  header.classList.toggle("scrolled", STATE.isScrolled);
+  backToTopButton.classList.toggle("visible", STATE.isScrolled);
 });
 
-// 버튼을 누르면 페이지 맨 위로 이동
+
+// ========================================
+// 9. 맨 위로 이동
+// ========================================
+
 backToTopButton.addEventListener("click", () => {
   window.scrollTo({
     top: 0,
