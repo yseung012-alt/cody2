@@ -310,3 +310,127 @@ footer p {
     gap: 15px;
   }
 }
+
+
+/* Dark Mode */
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #f5f5f5;
+}
+
+/* Header */
+body.dark-mode header {
+  background-color: #2d2d2d;
+  border-bottom-color: #444444;
+}
+
+body.dark-mode nav > a,
+body.dark-mode nav ul li a {
+  color: #f5f5f5;
+}
+
+/* 각 Section 배경 */
+body.dark-mode #hero {
+  background-color: #252f3d;
+}
+
+body.dark-mode #about,
+body.dark-mode #projects {
+  background-color: #1e1e1e;
+}
+
+body.dark-mode #skills,
+body.dark-mode #contact {
+  background-color: #252525;
+}
+
+/* 제목 및 본문 글자 */
+body.dark-mode #hero h1,
+body.dark-mode #about h2,
+body.dark-mode #skills h2,
+body.dark-mode #projects h2,
+body.dark-mode #contact h2 {
+  color: #f5f5f5;
+}
+
+body.dark-mode #hero p,
+body.dark-mode #about p,
+body.dark-mode #skills article li,
+body.dark-mode #projects article p,
+body.dark-mode #contact p,
+body.dark-mode #contact li {
+  color: #d1d5db;
+}
+
+/* 카드 */
+body.dark-mode #skills article,
+body.dark-mode #projects article {
+  background-color: #333333;
+  border-color: #444444;
+}
+
+body.dark-mode #skills article h3,
+body.dark-mode #projects article h3 {
+  color: #8ab4f8;
+}
+
+/* 링크 */
+body.dark-mode #contact a {
+  color: #8ab4f8;
+}
+
+/* Footer */
+body.dark-mode footer {
+  background-color: #111827;
+  color: #f5f5f5;
+}
+
+/* Dark Mode Button */
+body.dark-mode #theme-toggle {
+  color: #f5f5f5;
+  background-color: #444444;
+  border: 1px solid #666666;
+}
+
+/* Hamburger Menu */
+#menu-toggle {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+  #menu-toggle {
+    display: block;
+  }
+
+  nav ul {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  nav ul.active {
+    display: flex;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scroll Animation */
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}

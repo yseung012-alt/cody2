@@ -84,3 +84,66 @@ async function loadGitHubProjects() {
 }
 
 loadGitHubProjects();
+
+const contactForm = document.querySelector("#contact-form");
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = document.querySelector("#name").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const message = document.querySelector("#message").value.trim();
+
+  if (name === "" || email === "" || message === "") {
+    alert("모든 항목을 입력해 주세요.");
+    return;
+  }
+
+  alert(`${name}님, 입력이 정상적으로 확인되었습니다.\n현재는 실제 메시지가 전송되지 않습니다.`);
+
+  contactForm.reset();
+});
+
+const themeToggle = document.querySelector("#theme-toggle");
+
+// 저장된 테마 불러오기
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+  themeToggle.textContent = "라이트 모드";
+}
+
+// 버튼 클릭 이벤트
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  if (document.body.classList.contains("dark-mode")) {
+    localStorage.setItem("theme", "dark");
+    themeToggle.textContent = "라이트 모드";
+  } else {
+    localStorage.setItem("theme", "light");
+    themeToggle.textContent = "다크 모드";
+  }
+});
+
+const menuToggle = document.querySelector("#menu-toggle");
+const navMenu = document.querySelector("#nav-menu");
+
+menuToggle.addEventListener("click", () => {
+  navMenu.classList.toggle("active");
+});
+
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+sections.forEach((section) => {
+  observer.observe(section);
+});
