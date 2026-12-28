@@ -1,15 +1,15 @@
 
 async function loadProjects() {
   try {
-    const response = await fetch("data/projects.json");
+    var response = await fetch("data/projects.json");
 
     if (!response.ok) {
       throw new Error("데이터를 불러오지 못했습니다.");
     }
 
-    const projects = await response.json();
+    var projects = await response.json();
 
-    const projectList = document.querySelector("#project-list");
+    var projectList = document.querySelector("#project-list");
 
     if (projects.length === 0) {
       projectList.textContent = "등록된 프로젝트가 없습니다.";
@@ -17,7 +17,7 @@ async function loadProjects() {
     }
 
     projects.forEach((project) => {
-      const article = document.createElement("article");
+      var article = document.createElement("article");
 
       article.innerHTML = `
         <h3>${project.name}</h3>
@@ -35,7 +35,7 @@ async function loadProjects() {
 loadProjects();
 
 async function loadGitHubProjects() {
-  const githubProjectList = document.querySelector(
+  var githubProjectList = document.querySelector(
     "#github-project-list"
   );
 
@@ -43,7 +43,7 @@ async function loadGitHubProjects() {
   githubProjectList.textContent = "GitHub 프로젝트를 불러오는 중...";
 
   try {
-    const response = await fetch(
+    var response = await fetch(
       "https://api.github.com/users/yseung012-alt/repos"
     );
 
@@ -51,7 +51,7 @@ async function loadGitHubProjects() {
       throw new Error("GitHub 저장소를 불러오지 못했습니다.");
     }
 
-    const repositories = await response.json();
+    var repositories = await response.json();
 
     // 빈 데이터 확인
     if (repositories.length === 0) {
@@ -61,7 +61,7 @@ async function loadGitHubProjects() {
     githubProjectList.textContent = "";
 
     repositories.forEach((repository) => {
-      const article = document.createElement("article");
+      var article = document.createElement("article");
 
       article.innerHTML = `
         <h3>${repository.name}</h3>
@@ -80,7 +80,7 @@ async function loadGitHubProjects() {
       "GitHub 저장소를 불러오지 못했습니다.";
 
     // 재시도 버튼 생성
-    const retryButton = document.createElement("button");
+    var retryButton = document.createElement("button");
 
     retryButton.textContent = "다시 시도";
     retryButton.type = "button";
@@ -96,14 +96,14 @@ async function loadGitHubProjects() {
 
 loadGitHubProjects();
 
-const contactForm = document.querySelector("#contact-form");
+var contactForm = document.querySelector("#contact-form");
 
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const name = document.querySelector("#name").value.trim();
-  const email = document.querySelector("#email").value.trim();
-  const message = document.querySelector("#message").value.trim();
+  var name = document.querySelector("#name").value.trim();
+  var email = document.querySelector("#email").value.trim();
+  var message = document.querySelector("#message").value.trim();
 
   if (name === "" || email === "" || message === "") {
     alert("모든 항목을 입력해 주세요.");
@@ -115,10 +115,10 @@ contactForm.addEventListener("submit", (event) => {
   contactForm.reset();
 });
 
-const themeToggle = document.querySelector("#theme-toggle");
+var themeToggle = document.querySelector("#theme-toggle");
 
 // 저장된 테마 불러오기
-const savedTheme = localStorage.getItem("theme");
+var savedTheme = localStorage.getItem("theme");
 
 if (savedTheme === "dark") {
   document.body.classList.add("dark-mode");
@@ -138,16 +138,16 @@ themeToggle.addEventListener("click", () => {
   }
 });
 
-const menuToggle = document.querySelector("#menu-toggle");
-const navMenu = document.querySelector("#nav-menu");
+var menuToggle = document.querySelector("#menu-toggle");
+var navMenu = document.querySelector("#nav-menu");
 
 menuToggle.addEventListener("click", () => {
   navMenu.classList.toggle("active");
 });
 
-const sections = document.querySelectorAll("section");
+var sections = document.querySelectorAll("section");
 
-const observer = new IntersectionObserver((entries) => {
+var observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add("show");
@@ -160,11 +160,11 @@ sections.forEach((section) => {
 });
 
 // 스크롤 위치에 따라 헤더와 버튼 표시
-const header = document.querySelector("header");
-const backToTopButton = document.querySelector("#back-to-top");
+var header = document.querySelector("header");
+var backToTopButton = document.querySelector("#back-to-top");
 
 window.addEventListener("scroll", () => {
-  const isScrolled = window.scrollY > 50;
+  var isScrolled = window.scrollY > 50;
 
   header.classList.toggle("scrolled", isScrolled);
   backToTopButton.classList.toggle("visible", isScrolled);
