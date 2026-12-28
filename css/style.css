@@ -108,12 +108,18 @@ nav ul li a:hover {
 }
 
 #about p {
-  max-width: 700px;
-  margin: 0 auto;
-  font-size: 17px;
-  color: #475569;
-  line-height: 1.8;
+  max-width: 1050px;
+  width: 100%;
+  margin: 0 auto 24px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  font-size: 18px;
+  line-height: 1.9;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
+
 /* Skills Section */
 #skills {
   padding: 80px 8%;
@@ -434,3 +440,90 @@ section.show {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Contact 영역 */
+#contact {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+#contact h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+#contact p {
+  margin-bottom: 16px;
+}
+
+/* Contact 영역 */
+#contact {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+/* 문의 양식 카드 */
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+  margin: 30px auto 0;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+  text-align: left;
+}
+
+/* 항목 이름 */
+#contact-form label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+/* 입력창 */
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 15px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* 문의 내용 입력창 */
+#contact-form textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* 입력창 클릭 효과 */
+#contact-form input:focus,
+#contact-form textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* 보내기 버튼 */
+#contact-form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#contact-form button:hover {
+  background-color: #1d4ed8;
+}
+
