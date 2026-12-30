@@ -1,14 +1,17 @@
-
-[  {
+[
+  {
     "name": "Python Quiz Game",
-    "description": "Python을 활용하여 만든 퀴즈 게임 프로젝트입니다."
+    "description": "Python 표준 라이브러리로 만든 CLI 퀴즈 게임 (JSON 데이터 저장·점수 집계)",
+    "url": "https://github.com/yseung012-alt/python-quiz-game"
   },
   {
     "name": "Mini NPU Simulator",
-    "description": "Python으로 구현한 간단한 NPU 시뮬레이터입니다."
+    "description": "Python MAC 연산 기반 패턴 판정 및 연산 시간 측정 시뮬레이터",
+    "url": "https://github.com/yseung012-alt/mini-npu-simulator"
   },
   {
-    "name": "My Portfolio",
-    "description": "HTML, CSS, JavaScript를 활용하여 제작 중인 포트폴리오입니다."
+    "name": "이예승 포트폴리오",
+    "description": "HTML·CSS·JS 반응형 포트폴리오 웹사이트 (GitHub API 연동·다크 모드)",
+    "url": "https://github.com/yseung012-alt/cody2"
   }
 ]
