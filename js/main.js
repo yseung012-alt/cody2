@@ -341,8 +341,8 @@ function resetEmailFeedback() {
   emailInput.setAttribute("aria-invalid", "false");
 }
 
-// 폼 제출 시 전체 입력값 검사 및 FormSubmit 이메일 전송
-contactForm.addEventListener("submit", async (event) => {
+// 폼 제출 시 전체 입력값 검사 및 메일 앱 연결(mailto)
+contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
   const name = nameInput.value.trim();
@@ -369,55 +369,19 @@ contactForm.addEventListener("submit", async (event) => {
     return;
   }
 
-  const submitButton = contactForm.querySelector('button[type="submit"]');
-  const originalLabel = submitButton ? submitButton.textContent : "보내기";
+  const subject = encodeURIComponent(`[포트폴리오 문의] ${name}님의 메시지`);
+  const body = encodeURIComponent(
+    `보낸 사람: ${name}\n회신 이메일: ${email}\n\n${message}`
+  );
+  const mailtoUrl = `mailto:yseung012@gmail.com?subject=${subject}&body=${body}`;
 
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = "전송 중...";
-  }
+  alert(
+    `${name}님, 입력이 확인되었습니다.\n메일 앱이 열리면 바로 전송 버튼을 눌러 주세요!`
+  );
 
-  try {
-    const response = await fetch("https://formsubmit.co/ajax/yseung012@gmail.com", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-        _subject: `[포트폴리오 문의] ${name}님의 메시지`,
-        _template: "table",
-        _captcha: "false"
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-
-    const result = await response.json();
-
-    if (result.success === "false" || result.success === false) {
-      throw new Error(result.message || "전송 실패");
-    }
-
-    alert(`${name}님, 문의가 정상적으로 전송되었습니다. 감사합니다!`);
-    contactForm.reset();
-    resetEmailFeedback();
-  } catch (error) {
-    console.error("문의 메일 전송 오류:", error);
-    alert(
-      "메시지 전송 중 문제가 발생했습니다. 잠시 후 다시 시도하거나 상단 이메일(yseung012@gmail.com)로 직접 연락해 주세요."
-    );
-  } finally {
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.textContent = originalLabel;
-    }
-  }
+  window.location.href = mailtoUrl;
+  contactForm.reset();
+  resetEmailFeedback();
 });
 
 
