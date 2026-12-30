@@ -110,6 +110,109 @@ loadProjects();
 // 4. GitHub 저장소 불러오기
 // ========================================
 
+// 실시간 API가 막혔을 때(403 레이트 리밋·네트워크 오류)를 대비한 캐시 키와 백업 목록
+const GITHUB_CACHE_KEY = "github_repos_cache";
+
+const FALLBACK_REPOS = [
+  {
+    name: "cody1",
+    description: "Linux 기본 명령어 · Docker · Nginx 웹서버 실습 기록",
+    html_url: "https://github.com/yseung012-alt/cody1",
+    stargazers_count: 0,
+    updated_at: "2026-12-28T16:51:42Z"
+  },
+  {
+    name: "cody2",
+    description: "HTML·CSS·JS 반응형 포트폴리오 웹사이트 (GitHub API 연동)",
+    html_url: "https://github.com/yseung012-alt/cody2",
+    stargazers_count: 0,
+    updated_at: "2026-12-28T16:52:03Z"
+  },
+  {
+    name: "mini-npu-simulator",
+    description: "Python MAC 연산 기반 패턴 판정 및 연산 시간 측정 시뮬레이터",
+    html_url: "https://github.com/yseung012-alt/mini-npu-simulator",
+    stargazers_count: 0,
+    updated_at: "2026-12-28T16:53:14Z"
+  },
+  {
+    name: "python-quiz-game",
+    description: "Python 표준 라이브러리 기반 CLI 퀴즈 게임 (JSON 저장)",
+    html_url: "https://github.com/yseung012-alt/python-quiz-game",
+    stargazers_count: 0,
+    updated_at: "2026-12-28T16:53:36Z"
+  },
+  {
+    name: "my-schedule",
+    description: null,
+    html_url: "https://github.com/yseung012-alt/my-schedule",
+    stargazers_count: 0,
+    updated_at: "2026-12-28T23:13:31Z"
+  }
+].sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+
+// 카드 표시에 필요한 필드만 남긴 요약 객체
+function toRepositorySummary(repository) {
+  return {
+    name: repository.name,
+    description: repository.description || "",
+    html_url: repository.html_url,
+    stargazers_count: repository.stargazers_count,
+    updated_at: repository.updated_at
+  };
+}
+
+function saveRepositoryCache(repositories) {
+  try {
+    localStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify(repositories));
+  } catch (error) {
+    console.warn("GitHub 저장소 캐시를 저장하지 못했습니다.", error);
+  }
+}
+
+function readRepositoryCache() {
+  try {
+    const raw = localStorage.getItem(GITHUB_CACHE_KEY);
+    if (!raw) {
+      return [];
+    }
+
+    const cached = JSON.parse(raw);
+    if (!Array.isArray(cached)) {
+      return [];
+    }
+
+    return cached
+      .filter((repository) => repository && repository.name && repository.html_url)
+      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+  } catch (error) {
+    console.warn("GitHub 저장소 캐시를 읽지 못했습니다.", error);
+    return [];
+  }
+}
+
+function createRetryButton() {
+  const retryButton = document.createElement("button");
+  retryButton.type = "button";
+  retryButton.className = "retry-button";
+  retryButton.textContent = "다시 시도";
+  retryButton.addEventListener("click", loadGitHubProjects);
+  return retryButton;
+}
+
+// 제한 안내 문구와 다시 시도 버튼을 그리드 전체 너비로 표시
+function createRepositoryNotice(message) {
+  const notice = document.createElement("div");
+  notice.className = "github-notice";
+  notice.setAttribute("role", "status");
+
+  const text = document.createElement("p");
+  text.textContent = message;
+
+  notice.append(text, createRetryButton());
+  return notice;
+}
+
 function createRepositoryCard(repository) {
   const article = document.createElement("article");
 
@@ -140,7 +243,7 @@ async function loadGitHubProjects() {
     );
 
     if (!response.ok) {
-      throw new Error("GitHub 저장소를 불러오지 못했습니다.");
+      throw new Error(`GitHub 저장소를 불러오지 못했습니다. (HTTP ${response.status})`);
     }
 
     const repositories = await response.json();
@@ -154,32 +257,39 @@ async function loadGitHubProjects() {
 
     // filter(): fork·보관 처리된 저장소를 제외
     // sort(): 최근 수정일(updated_at) 기준 내림차순 정렬
-    // map(): 저장소 데이터를 카드 요소로 변환
-    const repositoryCards = repositories
+    // map(): 저장소 데이터를 요약 객체로 변환
+    const summaryRepositories = repositories
       .filter((repository) => repository.name && !repository.fork && !repository.archived)
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
-      .map(createRepositoryCard);
+      .map(toRepositorySummary);
 
-    if (repositoryCards.length === 0) {
+    if (summaryRepositories.length === 0) {
       githubProjectList.replaceChildren(
         createStatusMessage("표시할 수 있는 GitHub 저장소가 없습니다.")
       );
       return;
     }
 
+    // 성공한 목록을 다음 오프라인·제한 상황을 위해 저장
+    saveRepositoryCache(summaryRepositories);
+
+    // map(): 저장소 데이터를 카드 요소로 변환
+    const repositoryCards = summaryRepositories.map(createRepositoryCard);
     githubProjectList.replaceChildren(...repositoryCards);
   } catch (error) {
     console.error("GitHub 프로젝트 로딩 오류:", error);
 
-    const retryButton = document.createElement("button");
-    retryButton.type = "button";
-    retryButton.className = "retry-button";
-    retryButton.textContent = "다시 시도";
-    retryButton.addEventListener("click", loadGitHubProjects);
+    const cachedRepositories = readRepositoryCache();
+    const hasCache = cachedRepositories.length > 0;
+    const fallbackRepositories = hasCache ? cachedRepositories : FALLBACK_REPOS;
+    const repositoryCards = fallbackRepositories.map(createRepositoryCard);
+    const noticeMessage = hasCache
+      ? "실시간 GitHub 연결이 제한되어 저장된 저장소 목록을 표시하고 있습니다."
+      : "실시간 GitHub 연결이 제한되어 기본 저장소 목록을 표시하고 있습니다.";
 
     githubProjectList.replaceChildren(
-      createStatusMessage("GitHub 저장소를 불러오지 못했습니다."),
-      retryButton
+      createRepositoryNotice(noticeMessage),
+      ...repositoryCards
     );
   }
 }

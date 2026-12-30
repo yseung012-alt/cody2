@@ -546,6 +546,30 @@ nav ul li a:hover {
   background-color: var(--color-primary-hover);
 }
 
+.github-notice {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  background-color: var(--color-card-bg-muted);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.github-notice p {
+  margin: 0;
+}
+
+.github-notice .retry-button {
+  grid-column: auto;
+}
+
 /* ========================================
    8. Contact Section
 ======================================== */
