@@ -1,20 +1,94 @@
-
 /* ========================================
-   1. 공통 변수
+   1. 공통 변수 (라이트 모드 기본값)
 ======================================== */
 
 :root {
-  --color-text: #333333;
-  --color-background: #f5f7fa;
-  --color-white: #ffffff;
+  /* 텍스트 */
+  --color-text: #334155;
   --color-heading: #1e293b;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-muted: #475569;
-  --color-border: #e5e7eb;
+  --color-muted: #5b6b7e;
 
-  --spacing-section: 60px;
+  /* 배경과 표면 */
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-header-bg: #ffffff;
+  --color-card-bg: #ffffff;
+  --color-card-bg-muted: #ffffff;
+  --color-hero-bg: linear-gradient(135deg, #eef3f7 0%, #f7f4ef 100%);
+  --color-footer-bg: #22303f;
+  --color-footer-text: #eef2f6;
+
+  /* 포인트 색: 차분하고 신뢰감 있는 슬레이트 블루 */
+  --color-primary: #35637f;
+  --color-primary-hover: #284d63;
+  --color-on-primary: #ffffff;
+  --color-focus-ring: rgba(53, 99, 127, 0.14);
+  --color-error: #c2413b;
+  --color-error-soft: rgba(194, 65, 59, 0.12);
+  --color-success: #2f7d5b;
+
+  /* 테두리와 그림자 */
+  --color-border: #e5e9ef;
+  --color-input-bg: #ffffff;
+  --color-input-border: #d5dce5;
+  --shadow-soft: 0 6px 20px rgba(30, 41, 59, 0.05);
+  --shadow-hover: 0 10px 28px rgba(30, 41, 59, 0.09);
+  --shadow-button: 0 4px 14px rgba(53, 99, 127, 0.22);
+
+  /* 테마 스위치 */
+  --toggle-track: #e5eaf0;
+  --toggle-border: #cfd8e2;
+  --toggle-thumb: #ffffff;
+  --toggle-icon-active: #c98a3a;
+  --toggle-icon-muted: #7b8a9a;
+  --toggle-shadow: 0 1px 3px rgba(30, 41, 59, 0.22);
+
+  /* 여백과 모서리 */
+  --spacing-section: 64px;
   --spacing-card: 24px;
+  --radius-card: 16px;
+  --radius-input: 10px;
+}
+
+/* 다크 모드: 색상 변수만 교체하고 나머지 CSS 규칙은 그대로 재사용 */
+body.dark-mode {
+  --color-text: #e8ecf1;
+  --color-heading: #eef2f6;
+  --color-muted: #b7c2d0;
+
+  --color-background: #171b22;
+  --color-surface: #1b2028;
+  --color-header-bg: #1b2028;
+  --color-card-bg: #202630;
+  --color-card-bg-muted: #202630;
+  --color-hero-bg: linear-gradient(135deg, #1f2833 0%, #23262d 100%);
+  --color-footer-bg: #12161d;
+  --color-footer-text: #e8ecf1;
+
+  --color-primary: #8ab4d0;
+  --color-primary-hover: #a3c6de;
+  --color-on-primary: #14202b;
+  --color-focus-ring: rgba(138, 180, 208, 0.25);
+  --color-error: #f0a39c;
+  --color-error-soft: rgba(240, 163, 156, 0.18);
+  --color-success: #7fc9a4;
+
+  --color-border: #2c3542;
+  --color-input-bg: #171b22;
+  --color-input-border: #3b4756;
+  --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.4);
+  --shadow-button: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+  --toggle-track: #11151b;
+  --toggle-border: #3b4756;
+  --toggle-thumb: #dbe3ec;
+  --toggle-icon-active: #1e293b;
+  --toggle-icon-muted: #8b99aa;
+  --toggle-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+  color: var(--color-text);
+  background-color: var(--color-background);
 }
 
 /* ========================================
@@ -32,10 +106,18 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  line-height: 1.8;
   color: var(--color-text);
   background-color: var(--color-background);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.01em;
 }
 
 a {
@@ -45,6 +127,16 @@ a {
 
 ul {
   list-style: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 /* ========================================
@@ -57,7 +149,7 @@ header {
   top: 0;
   z-index: 100;
   padding: 16px 5%;
-  background-color: var(--color-white);
+  background-color: var(--color-header-bg);
   border-bottom: 1px solid var(--color-border);
   transition: padding 0.3s, box-shadow 0.3s;
 }
@@ -72,7 +164,7 @@ nav {
 nav > a {
   margin-right: auto;
   font-size: 22px;
-  font-weight: bold;
+  font-weight: 700;
   color: var(--color-heading);
 }
 
@@ -87,10 +179,10 @@ nav ul {
   width: 100%;
   gap: 15px;
   padding: 20px;
-  background-color: var(--color-white);
+  background-color: var(--color-header-bg);
   border: 1px solid var(--color-border);
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-soft);
 }
 
 nav ul.active {
@@ -110,17 +202,93 @@ nav ul li a:hover {
 #menu-toggle {
   display: block;
   order: 3;
-  margin-left: 12px;
-  font-size: 28px;
+  margin-left: 8px;
+  padding: 4px;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--color-heading);
   background: none;
   border: none;
   cursor: pointer;
 }
 
+/* 해·달 슬라이딩 테마 스위치 */
 #theme-toggle {
+  position: relative;
   order: 2;
+  flex-shrink: 0;
+  width: 58px;
+  height: 30px;
   margin-left: 12px;
+  padding: 0;
+  background-color: var(--toggle-track);
+  border: 1px solid var(--toggle-border);
+  border-radius: 999px;
   cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+#theme-toggle:hover {
+  border-color: var(--color-primary);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+.theme-toggle-icon svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.theme-toggle-sun {
+  left: 0;
+  color: var(--toggle-icon-active);
+}
+
+.theme-toggle-moon {
+  right: 0;
+  color: var(--toggle-icon-muted);
+}
+
+#theme-toggle[aria-checked="true"] .theme-toggle-sun {
+  color: var(--toggle-icon-muted);
+}
+
+#theme-toggle[aria-checked="true"] .theme-toggle-moon {
+  color: var(--toggle-icon-active);
+}
+
+.theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  background-color: var(--toggle-thumb);
+  border-radius: 50%;
+  box-shadow: var(--toggle-shadow);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+#theme-toggle[aria-checked="true"] .theme-toggle-thumb {
+  transform: translateX(28px);
 }
 
 /* ========================================
@@ -128,14 +296,15 @@ nav ul li a:hover {
 ======================================== */
 
 #hero {
-  min-height: 500px;
+  min-height: 520px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 80px 15px;
+  padding: 88px 16px;
   text-align: center;
-  background-color: #eaf1fb;
+  background-color: var(--color-background);
+  background-image: var(--color-hero-bg);
 }
 
 #hero h1 {
@@ -155,16 +324,23 @@ nav ul li a:hover {
 
 #hero a {
   display: inline-block;
-  padding: 12px 28px;
+  padding: 13px 30px;
   background-color: var(--color-primary);
-  color: var(--color-white);
-  border-radius: 6px;
-  font-weight: bold;
-  transition: background-color 0.3s;
+  color: var(--color-on-primary);
+  border-radius: var(--radius-input);
+  font-weight: 700;
+  box-shadow: var(--shadow-button);
+  transition: background-color 0.3s, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 #hero a:hover {
   background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+#hero a:active {
+  transform: translateY(0);
 }
 
 /* ========================================
@@ -173,7 +349,7 @@ nav ul li a:hover {
 
 #about {
   padding: var(--spacing-section) 5%;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   text-align: center;
 }
 
@@ -195,8 +371,12 @@ nav ul li a:hover {
   overflow-wrap: break-word;
 }
 
+#about p:last-child {
+  margin-bottom: 0;
+}
+
 /* ========================================
-   6. Skills Section
+   6. Skills Section (CSS Grid)
 ======================================== */
 
 #skills {
@@ -211,22 +391,30 @@ nav ul li a:hover {
   color: var(--color-heading);
 }
 
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-card);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
 #skills article {
-  display: block;
-  width: 100%;
-  min-height: 0;
-  margin: 15px 0;
-  padding: 25px 20px;
-  background-color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 28px 24px;
+  background-color: var(--color-card-bg);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
   text-align: left;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 #skills article:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
 #skills article h3 {
@@ -247,12 +435,12 @@ nav ul li a:hover {
 }
 
 /* ========================================
-   7. Projects Section
+   7. Projects Section (CSS Grid)
 ======================================== */
 
 #projects {
   padding: var(--spacing-section) 5%;
-  background-color: var(--color-white);
+  background-color: var(--color-surface);
   text-align: center;
 }
 
@@ -262,34 +450,100 @@ nav ul li a:hover {
   color: var(--color-heading);
 }
 
+#projects > h3 {
+  margin: 50px 0 24px;
+  font-size: 22px;
+  color: var(--color-heading);
+}
+
+#project-list,
+#github-project-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-card);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
 #projects article {
-  display: block;
-  width: 100%;
-  min-height: 0;
-  margin: 15px 0;
-  padding: 30px 25px;
-  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 30px 26px;
+  background-color: var(--color-card-bg-muted);
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
   text-align: left;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 #projects article:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
 #projects article h3 {
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   font-size: 20px;
   color: var(--color-primary);
 }
 
 #projects article p {
+  margin-bottom: 14px;
   color: var(--color-muted);
   font-size: 15px;
   line-height: 1.7;
+}
+
+#projects article .project-meta {
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+#projects article .project-link {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 9px 16px;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+#projects article .project-link:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.status-message {
+  grid-column: 1 / -1;
+  padding: 20px;
+  color: var(--color-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.retry-button {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-input);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-button:hover {
+  background-color: var(--color-primary-hover);
 }
 
 /* ========================================
@@ -325,6 +579,15 @@ nav ul li a:hover {
   color: var(--color-muted);
 }
 
+.contact-email,
+.contact-github {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 #contact a {
   color: var(--color-primary);
   font-weight: 600;
@@ -334,6 +597,24 @@ nav ul li a:hover {
 #contact a:hover {
   color: var(--color-primary-hover);
   text-decoration: underline;
+}
+
+.copy-email-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: transparent;
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.copy-email-btn:hover,
+.copy-email-btn.copied {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 /* ========================================
@@ -346,11 +627,11 @@ nav ul li a:hover {
   gap: 12px;
   width: 100%;
   max-width: 520px;
-  margin: 30px auto 0;
-  padding: 20px;
-  background-color: var(--color-white);
-  border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+  margin: 32px auto 0;
+  padding: 24px;
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
   text-align: left;
 }
 
@@ -363,8 +644,10 @@ nav ul li a:hover {
 #contact-form textarea {
   width: 100%;
   padding: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 7px;
+  color: var(--color-text);
+  background-color: var(--color-input-bg);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--radius-input);
   font-size: 15px;
   font-family: inherit;
 }
@@ -378,7 +661,7 @@ nav ul li a:hover {
 #contact-form textarea:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 #contact-form button {
@@ -386,11 +669,11 @@ nav ul li a:hover {
   padding: 14px;
   margin-top: 12px;
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   border: none;
-  border-radius: 7px;
+  border-radius: var(--radius-input);
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s;
 }
@@ -407,25 +690,16 @@ nav ul li a:hover {
 }
 
 #contact-form .form-feedback.error {
-  color: #dc2626;
+  color: var(--color-error);
 }
 
 #contact-form .form-feedback.success {
-  color: #16a34a;
+  color: var(--color-success);
 }
 
 #contact-form input.is-invalid {
-  border-color: #dc2626;
-  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.12);
-}
-
-/* 다크 모드 검증 메시지 */
-body.dark-mode #contact-form .form-feedback.error {
-  color: #f87171;
-}
-
-body.dark-mode #contact-form .form-feedback.success {
-  color: #4ade80;
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 2px var(--color-error-soft);
 }
 
 /* ========================================
@@ -434,8 +708,8 @@ body.dark-mode #contact-form .form-feedback.success {
 
 footer {
   padding: 25px 5%;
-  background-color: var(--color-heading);
-  color: var(--color-white);
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
   text-align: center;
 }
 
@@ -465,7 +739,7 @@ section.show {
 header.scrolled {
   padding-top: 12px;
   padding-bottom: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-soft);
 }
 
 /* ========================================
@@ -482,13 +756,13 @@ header.scrolled {
   border: none;
   border-radius: 50%;
   background-color: var(--color-primary);
-  color: var(--color-white);
+  color: var(--color-on-primary);
   font-size: 24px;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background-color 0.2s;
 }
 
 #back-to-top.visible {
@@ -502,108 +776,25 @@ header.scrolled {
 }
 
 /* ========================================
-   14. Dark Mode
+   14. 모션 최소화 설정 존중
 ======================================== */
 
-body.dark-mode {
-  background-color: #1e1e1e;
-  color: #f5f5f5;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-body.dark-mode header {
-  background-color: #2d2d2d;
-  border-bottom-color: #444444;
-}
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 
-body.dark-mode nav > a,
-body.dark-mode nav ul li a {
-  color: #f5f5f5;
-}
-
-body.dark-mode nav ul {
-  background-color: #2d2d2d;
-  border-color: #444444;
-}
-
-body.dark-mode #menu-toggle {
-  color: #f5f5f5;
-}
-
-body.dark-mode #theme-toggle {
-  color: #f5f5f5;
-  background-color: #444444;
-  border: 1px solid #666666;
-}
-
-body.dark-mode #hero {
-  background-color: #252f3d;
-}
-
-body.dark-mode #about,
-body.dark-mode #projects {
-  background-color: #1e1e1e;
-}
-
-body.dark-mode #skills,
-body.dark-mode #contact {
-  background-color: #252525;
-}
-
-body.dark-mode #hero h1,
-body.dark-mode #about h2,
-body.dark-mode #skills h2,
-body.dark-mode #projects h2,
-body.dark-mode #contact h2 {
-  color: #f5f5f5;
-}
-
-body.dark-mode #hero p,
-body.dark-mode #about p,
-body.dark-mode #skills article li,
-body.dark-mode #projects article p,
-body.dark-mode #contact p,
-body.dark-mode #contact li {
-  color: #d1d5db;
-}
-
-body.dark-mode #skills article,
-body.dark-mode #projects article {
-  background-color: #333333;
-  border-color: #444444;
-}
-
-body.dark-mode #skills article h3,
-body.dark-mode #projects article h3 {
-  color: #8ab4f8;
-}
-
-body.dark-mode #contact a {
-  color: #8ab4f8;
-}
-
-body.dark-mode #contact-form {
-  background-color: #333333;
-}
-
-body.dark-mode #contact-form label {
-  color: #f5f5f5;
-}
-
-body.dark-mode #contact-form input,
-body.dark-mode #contact-form textarea {
-  background-color: #252525;
-  color: #f5f5f5;
-  border-color: #555555;
-}
-
-body.dark-mode footer {
-  background-color: #111827;
-  color: #f5f5f5;
-}
-
-body.dark-mode #back-to-top {
-  background-color: #8ab4f8;
-  color: #1e293b;
+  section {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ========================================
@@ -612,7 +803,7 @@ body.dark-mode #back-to-top {
 
 @media (min-width: 769px) {
   :root {
-    --spacing-section: 80px;
+    --spacing-section: 96px;
   }
 
   header {
@@ -640,6 +831,10 @@ body.dark-mode #back-to-top {
     display: none;
   }
 
+  #theme-toggle {
+    margin-left: 20px;
+  }
+
   #hero {
     padding: var(--spacing-section) 20px;
   }
@@ -659,18 +854,21 @@ body.dark-mode #back-to-top {
     padding: var(--spacing-section) 8%;
   }
 
+  #about p {
+    font-size: 17px;
+  }
+
   #about h2,
   #skills h2,
   #projects h2 {
     font-size: 32px;
   }
 
-  #skills article,
-  #projects article {
-    display: inline-block;
-    vertical-align: top;
-    width: 45%;
-    margin: 1.5%;
+  .skills-grid,
+  #project-list,
+  #github-project-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
 
   #contact ul {
@@ -698,13 +896,12 @@ body.dark-mode #back-to-top {
     font-size: 48px;
   }
 
-  #skills article {
-    width: 22%;
-    margin: 1%;
+  .skills-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 
-  #projects article {
-    width: 30%;
-    margin: 1%;
+  #project-list,
+  #github-project-list {
+    grid-template-columns: repeat(3, 1fr);
   }
 }

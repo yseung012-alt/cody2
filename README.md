@@ -27,9 +27,10 @@ HTML, CSS, JavaScript를 활용해 웹사이트의 구조와 디자인을 구성
 ## 4. 사용 기술
 
 - HTML5
-- CSS3
-- JavaScript (ES6+)
+- CSS3 (CSS 변수, Flexbox, Grid, 미디어 쿼리)
+- JavaScript (ES6+, `const`/`let`, `async`/`await`)
 - JSON
+- Pretendard 가변 폰트
 - Git / GitHub
 - Linux
 
@@ -37,15 +38,19 @@ HTML, CSS, JavaScript를 활용해 웹사이트의 구조와 디자인을 구성
 
 - 자기소개, 보유 역량 및 자격증 소개
 - JSON 파일에서 프로젝트 목록 불러오기
-- 화면 크기에 대응하는 반응형 레이아웃
-- 모바일 햄버거 메뉴 열기 및 닫기
-- 다크 모드 전환 및 선택한 테마 저장
+- CSS Grid 기반 카드 레이아웃 (모바일 1열 → 태블릿 2열 → 데스크톱 4열/3열)
+- 화면 크기에 대응하는 모바일 우선 반응형 레이아웃
+- 모바일 햄버거 메뉴 열기 및 닫기 (메뉴 링크 클릭·Esc 키로 닫힘, `aria-expanded` 동기화)
+- 해·달 아이콘 슬라이딩 스위치로 다크 모드 전환 및 선택한 테마 저장
 - 스크롤 위치에 따른 섹션 애니메이션
 - 스크롤 기준값: 페이지 상단에서 50px 초과 시 헤더 스타일 변경 및 맨 위로 이동 버튼 표시
-- 문의 폼: 필수 입력값 검사, 이메일 형식 검증 및 입력 중 실시간 피드백
+- 문의 폼: 필수 입력값 검사, 이메일 형식 검증 및 입력 중·포커스 이탈 시 실시간 피드백
+- 이메일 주소 원클릭 복사 버튼
 - GitHub API를 통한 공개 저장소 목록 조회
+- GitHub 저장소를 최근 수정순으로 정렬하고 fork·보관 저장소 제외
 - GitHub 저장소별 설명과 Star 개수 표시
-- API 요청 중 로딩 표시 및 오류·빈 데이터 안내
+- API 요청 중 로딩 표시 및 오류·빈 데이터 안내(재시도 버튼 포함)
+- 프로젝트 카드에서 GitHub 저장소로 이동하는 링크 버튼
 
 > 문의 폼은 입력값을 확인하는 프런트엔드 기능입니다. 실제 이메일이나 메시지를 전송하지 않습니다.
 
@@ -60,7 +65,6 @@ cody2/
 │   └── main.js
 ├── data/
 │   └── projects.json
-├── images/
 ├── screenshots/
 │   ├── desktop.png
 │   ├── mobile.png
@@ -98,36 +102,50 @@ HTML5 시맨틱 태그를 사용하여 웹페이지의 구조와 콘텐츠 의�
 
 시맨틱 태그를 사용하면 문서 구조를 이해하기 쉽고 유지보수에도 유리합니다.
 
-### 7-2. CSS 변수와 :root
+### 7-2. CSS 변수와 :root, 다크 모드
 
-`:root`에 공통으로 사용하는 색상과 간격을 변수로 선언했습니다.
+`:root`에 공통으로 사용하는 색상, 그림자, 간격, 모서리 값을 변수로 선언했습니다.
 
 ```css
 :root {
-  --color-text: #333333;
-  --color-background: #f5f7fa;
-  --color-white: #ffffff;
+  --color-text: #334155;
   --color-heading: #1e293b;
-  --color-primary: #2563eb;
-  --color-primary-hover: #1d4ed8;
-  --color-muted: #475569;
-  --color-border: #e5e7eb;
-  --spacing-section: 60px;
-  --spacing-card: 24px;
+  --color-muted: #5b6b7e;
+  --color-background: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-primary: #35637f;
+  --color-primary-hover: #284d63;
+  --color-border: #e5e9ef;
+  --radius-card: 16px;
+  --shadow-soft: 0 6px 20px rgba(30, 41, 59, 0.05);
 }
 ```
 
-CSS에서는 `var(--color-primary)`와 같이 변수를 사용합니다.
+다크 모드는 별도의 색상 규칙을 반복해서 쓰지 않고, `body.dark-mode`에서 같은 변수값만 다시 정의합니다.
 
-공통 값을 한 곳에서 관리하면 색상이나 간격을 변경할 때 여러 CSS 규칙을 일일이 수정하지 않아도 됩니다.
+```css
+body.dark-mode {
+  --color-text: #e8ecf1;
+  --color-background: #171b22;
+  --color-surface: #1b2028;
+  --color-card-bg: #202630;
+  --color-primary: #8ab4d0;
+  --color-border: #2c3542;
+}
+```
+
+CSS에서는 `var(--color-primary)`와 같이 변수를 사용합니다. 색상 값을 한 곳에서 관리하므로 라이트·다크 모드의 색을 바꿀 때 여러 CSS 규칙을 일일이 수정하지 않아도 되고, 컴포넌트 스타일 규칙은 하나만 유지할 수 있습니다.
 
 ### 7-3. JavaScript 이벤트 처리
 
 JavaScript의 `addEventListener()`를 사용하여 버튼과 메뉴의 이벤트를 처리했습니다.
 
 ```javascript
-themeToggle.addEventListener("click", function () {
-  // 테마 변경 처리
+themeToggle.addEventListener("click", () => {
+  const nextTheme = STATE.theme === "dark" ? "light" : "dark";
+
+  applyTheme(nextTheme);
+  localStorage.setItem("theme", nextTheme);
 });
 ```
 
@@ -155,13 +173,13 @@ HTML에 `onclick`을 직접 작성하는 방식과 달리, 이벤트 처리 코�
 
 ```javascript
 try {
-  var response = await fetch("data/projects.json");
+  const response = await fetch("data/projects.json");
 
   if (!response.ok) {
     throw new Error("데이터를 불러오지 못했습니다.");
   }
 
-  var projects = await response.json();
+  const projects = await response.json();
 } catch (error) {
   // 오류 처리
 }
@@ -177,59 +195,90 @@ try {
 
 ### 7-6. 배열 데이터 처리
 
-`filter()`, `map()`, `forEach()`를 순서대로 활용하여 프로젝트 데이터를 선별하고 화면에 표시합니다.
+`filter()`, `sort()`, `map()`을 연결해 프로젝트 데이터를 선별·정렬·변환한 뒤 화면에 표시합니다.
 
-- `filter()`: 조건에 맞는 데이터만 선택하여 새로운 배열 생성
-- `map()`: 배열의 각 항목을 HTML 카드 요소로 변환하여 새로운 배열 생성
-- `forEach()`: 생성된 카드 요소를 순서대로 화면에 추가
+- `filter()`: 조건에 맞는 데이터만 선택하여 새로운 배열 생성 (로컬 프로젝트는 이름·설명이 모두 있는 항목, GitHub 저장소는 fork·보관 저장소 제외)
+- `sort()`: GitHub 저장소를 최근 수정일(`updated_at`) 기준 내림차순으로 정렬
+- `map()`: 선별된 데이터를 HTML 카드 요소로 변환하여 새로운 배열 생성
+- `forEach()`: 스크롤 애니메이션 대상 등록, 메뉴 링크 이벤트 등록 같은 반복 작업에 사용
 
-프로젝트 데이터 처리 과정은 다음과 같습니다.
+```javascript
+const repositoryCards = repositories
+  .filter((repository) => repository.name && !repository.fork && !repository.archived)
+  .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+  .map(createRepositoryCard);
 
-1. `filter()`로 프로젝트 이름과 설명이 모두 존재하는 데이터만 선별합니다.
-2. `map()`으로 선별된 프로젝트 데이터를 HTML 카드 요소로 변환합니다.
-3. `forEach()`로 생성된 카드 요소를 프로젝트 목록 영역에 추가합니다.
+githubProjectList.replaceChildren(...repositoryCards);
+```
 
-이처럼 데이터 선별, 요소 생성, 화면 렌더링 단계를 분리하여 코드의 역할을 명확하게 구성했습니다.
+데이터 선별, 정렬, 요소 생성, 화면 렌더링 단계를 분리하여 코드의 역할을 명확하게 구성했습니다. 카드 내용은 `innerHTML` 대신 `textContent`로 넣어 외부 데이터가 HTML로 해석되지 않도록 했습니다.
 
 ### 7-7. Flexbox와 Grid
 
-CSS 레이아웃을 구성할 때 요소의 배치 목적에 따라 Flexbox와 Grid를 구분하여 사용하도록 설계했습니다.
+CSS 레이아웃은 요소의 배치 목적에 따라 Flexbox와 Grid를 구분해 사용했습니다.
 
 | 구분 | Flexbox | Grid |
 |---|---|---|
 | 배치 방향 | 주로 한 방향 | 행과 열을 동시에 구성 |
-| 적합한 용도 | 메뉴, 버튼, 가로·세로 정렬 | 카드 목록, 복잡한 격자 배치 |
+| 사용한 곳 | 헤더 내비게이션, 연락처 목록, 문의 폼, 카드 내부 세로 정렬 | 스킬 카드(`.skills-grid`), 프로젝트 목록(`#project-list`, `#github-project-list`) |
 | 특징 | 요소 간 정렬과 간격 조정 | 행과 열의 영역을 함께 관리 |
 
-이 프로젝트에서는 내비게이션과 연락처 항목처럼 한 방향으로 정렬하는 영역에 Flexbox를 활용했습니다. Grid는 행과 열을 함께 제어해야 하는 카드형 레이아웃에 적합한 방식으로 비교했습니다.
+```css
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-card);
+}
+
+@media (min-width: 769px) {
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1025px) {
+  .skills-grid { grid-template-columns: repeat(4, 1fr); }
+  #project-list,
+  #github-project-list { grid-template-columns: repeat(3, 1fr); }
+}
+```
+
+카드 목록은 행과 열을 동시에 맞춰야 하고 화면 너비에 따라 열 개수만 바꾸면 되므로 Grid가 적합합니다. `gap`으로 카드 간격을 균일하게 유지하고, 그리드 아이템은 같은 행의 높이가 자동으로 맞춰져 카드 높이가 들쭉날쭉하지 않습니다. 카드 내부는 Flexbox(`flex-direction: column`)로 제목·설명·링크를 세로로 배치하고, 링크에 `margin-top: auto`를 주어 카드마다 링크가 아래쪽에 정렬되도록 했습니다.
 
 ### 7-8. STATE 객체
 
 JavaScript의 `STATE` 객체에 화면의 주요 상태를 모아서 관리합니다.
 
 ```javascript
-var STATE = {
-  theme: "light",
+const STATE = {
+  theme: localStorage.getItem("theme") || "light",
   menuOpen: false,
   isScrolled: false
 };
 ```
 
-- `theme`: 현재 선택한 화면 테마
+- `theme`: 현재 선택한 화면 테마 (새로고침 후에도 `localStorage`에서 복원)
 - `menuOpen`: 모바일 메뉴 열림 여부
 - `isScrolled`: 스크롤 기준값 초과 여부
 
-상태를 개별 변수로 흩어 놓는 대신 객체로 묶으면 관련 상태를 한 곳에서 확인하고 관리하기 쉽습니다.
+상태를 개별 변수로 흩어 놓는 대신 객체로 묶으면 관련 상태를 한 곳에서 확인하고 관리하기 쉽습니다. 상태가 바뀌면 `aria-checked`(테마 스위치), `aria-expanded`(모바일 메뉴)와 같은 접근성 속성도 함께 갱신해 화면과 보조 기기가 같은 상태를 보도록 했습니다.
 
 ### 7-9. 모바일 우선 반응형 디자인
 
 모바일 화면을 기본 스타일로 작성하고, 화면 너비가 커질 때 미디어 쿼리를 통해 태블릿과 데스크톱 스타일을 확장하는 모바일 우선 방식을 적용했습니다.
 
-- 기본 스타일: 모바일 화면
-- 769px 이상: 태블릿 및 넓은 화면 대응
-- 1025px 이상: 데스크톱 화면 대응
+- 기본 스타일: 모바일 화면 (카드 1열)
+- 769px 이상: 태블릿 및 넓은 화면 대응 (카드 2열)
+- 1025px 이상: 데스크톱 화면 대응 (스킬 4열, 프로젝트 3열)
 
-작은 화면에서 먼저 콘텐츠가 자연스럽게 배치되도록 구성하고, 화면이 넓어지면 여백과 카드 배치 등을 확장했습니다.
+작은 화면에서 먼저 콘텐츠가 자연스럽게 배치되도록 구성하고, 화면이 넓어지면 여백과 카드 열 수를 확장했습니다.
+
+### 7-10. 접근성과 UI 디테일
+
+- 테마 스위치는 `role="switch"`, `aria-checked`, `aria-label`, `title`을 상태에 맞게 갱신합니다.
+- 모바일 메뉴 버튼은 `aria-expanded`로 열림·닫힘 상태를 알려 주고, 메뉴 링크를 누르거나 Esc 키를 누르면 닫힙니다.
+- 이메일 피드백은 `aria-live="polite"`, 입력창은 `aria-invalid`로 오류 상태를 전달합니다.
+- `:focus-visible`로 키보드 사용자가 현재 위치를 확인할 수 있게 했습니다.
+- `prefers-reduced-motion` 설정을 존중해 애니메이션을 줄입니다.
+- 이메일 복사 버튼은 `navigator.clipboard`를 사용하고, 지원하지 않는 환경에서는 `textarea`와 `execCommand("copy")`로 대체합니다.
 
 ## 8. 실행 방법
 
@@ -259,11 +308,15 @@ var STATE = {
 
 - Git을 이용해 변경 이력을 관리하고 GitHub에 업로드했습니다.
 - GitHub Pages를 통해 웹사이트를 배포했습니다.
-- 데스크톱 및 모바일 화면을 확인하고 반응형 레이아웃을 조정했습니다.
-- 모바일 내비게이션 메뉴의 열기·닫기 동작을 확인했습니다.
-- 다크 모드 전환 기능을 구현하고 화면을 캡처했습니다.
-- GitHub Actions의 Pages 배포 작업이 성공한 것을 확인했습니다.
-- JavaScript에서 `const`, `let`을 사용하지 않고 `var`로 변수를 선언했습니다.
+- 데스크톱, 태블릿, 모바일 화면과 라이트·다크 모드를 브라우저에서 확인하고 반응형 레이아웃을 조정했습니다.
+- 모바일 내비게이션 메뉴의 열기·닫기 동작과 `aria-expanded` 갱신을 확인했습니다.
+- 해·달 아이콘 슬라이딩 스위치로 다크 모드를 전환하고 `localStorage`에 저장되는 것을 확인했습니다.
+- CSS Grid로 스킬·프로젝트 카드의 반응형 열 수를 조정하고, 같은 행의 카드 높이가 맞는 것을 확인했습니다.
+- 다크 모드 색상을 `body.dark-mode`의 CSS 변수 재정의만으로 구현했습니다.
+- GitHub 저장소를 `filter()`·`sort()`·`map()`으로 선별·정렬·변환했습니다.
+- 이메일 주소 복사 버튼으로 클립보드에 복사되고 `복사됨!` 안내가 표시되는 것을 확인했습니다.
+- Pretendard 가변 폰트를 CDN으로 불러와 적용했습니다.
+- JavaScript에서 `const`, `let`을 사용하고 `var`는 사용하지 않았습니다.
 - HTML에서 인라인 이벤트와 인라인 스타일을 사용하지 않았습니다.
 - 모바일 기본 스타일을 바탕으로 화면 너비에 따라 레이아웃이 확장되는 구조를 적용했습니다.
 
