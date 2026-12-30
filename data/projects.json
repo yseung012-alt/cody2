@@ -2,16 +2,22 @@
   {
     "name": "Python Quiz Game",
     "description": "Python 표준 라이브러리로 만든 CLI 퀴즈 게임 (JSON 데이터 저장·점수 집계)",
+    "tasks": "퀴즈 풀기·새 문제 추가·전체 목록과 최고 점수 확인 메뉴를 구현하고, 퀴즈와 점수를 JSON 파일에 저장",
+    "tech": ["Python", "JSON"],
     "url": "https://github.com/yseung012-alt/python-quiz-game"
   },
   {
     "name": "Mini NPU Simulator",
     "description": "Python MAC 연산 기반 패턴 판정 및 연산 시간 측정 시뮬레이터",
+    "tasks": "입력 패턴이 Cross(+)·X(x) 필터 중 어디에 가까운지 MAC 연산으로 판정하고, 행렬 크기별 연산 시간을 측정",
+    "tech": ["Python", "JSON"],
     "url": "https://github.com/yseung012-alt/mini-npu-simulator"
   },
   {
     "name": "이예승 포트폴리오",
     "description": "HTML·CSS·JS 반응형 포트폴리오 웹사이트 (GitHub API 연동·다크 모드)",
+    "tasks": "HTML·CSS·JavaScript로 반응형 레이아웃·다크 모드·문의 폼 검증을 구현하고, JSON과 GitHub API로 프로젝트 목록을 연동",
+    "tech": ["HTML", "CSS", "JavaScript", "GitHub API"],
     "url": "https://github.com/yseung012-alt/cody2"
   }
 ]

@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>이예승 | Portfolio</title>
+  <meta
+    name="description"
+    content="함께 일하고 싶은 사람, 이예승입니다. 따뜻한 소통과 책임감 있는 업무 태도로 조직에 긍정적인 가치를 더하는 사무·행정 포트폴리오입니다."
+  >
+  <title>이예승 | Office &amp; Admin Portfolio</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
   >
-  <link rel="stylesheet" href="css/style.css?v=20261230c">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+  >
+  <link rel="stylesheet" href="css/style.css?v=20261230d">
 </head>
 <body>
   <header>
-    <nav>
+    <nav aria-label="주요 메뉴">
       <a href="#hero">이예승</a>
 
       <button
@@ -29,6 +39,7 @@
       <ul id="nav-menu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -75,138 +86,248 @@
 
   <main>
     <section id="hero">
-      <h1>안녕하세요. 이예승입니다.</h1>
-      <p>
-        공부하고 만든 작업물을 모아 둔 공간입니다.
-      </p>
-      <a href="#projects">프로젝트 보기</a>
+      <div class="hero-inner">
+        <p class="eyebrow hero-eyebrow">OFFICE &amp; ADMIN PORTFOLIO · LEE YESEUNG</p>
+        <h1>함께 일하고 싶은 사람, 이예승입니다.</h1>
+        <p class="hero-sub">
+          <span id="hero-typing">따뜻한 소통과 책임감 있는 업무 태도로 조직에 긍정적인 가치를 더합니다.</span>
+        </p>
+        <a class="hero-cta" href="#experience">경험 및 프로젝트 보기</a>
+        <p class="hero-mark" aria-hidden="true">LEE YESEUNG</p>
+      </div>
     </section>
 
     <section id="about">
-      <h2>About Me</h2>
-      <p>
-        글로벌IT경영학과를 전공하며 경영과 정보에 대한 기초 지식을 쌓았습니다.
-        온라인 쇼핑몰에서 1년 6개월간 근무하며 상품 관리와 출고 등 다양한 운영 업무를 경험했습니다.
-      </p>
-      <p>
-        특히 익숙하지 않은 업무를 맡았을 때도 필요한 내용을 익히고 업무를 수행하여
-        정해진 기간 내에 결과물을 완성한 경험이 있습니다.
-      </p>
-      <p>
-        근로복지공단 일경험과 시청 업무를 통해 행정 업무와 전자 신청서 접수, 전화 응대 등을 경험했습니다.
-        이러한 경험을 바탕으로 책임감 있는 업무 수행과 원활한 소통을 중요하게 생각합니다.
-      </p>
-      <p>
-        현재는 대전 코디세이 AI 올인원 과정에 참여하며 공부를 이어가고 있습니다.
-      </p>
+      <div class="section-inner">
+        <p class="eyebrow">ABOUT ME</p>
+        <h2 class="section-title">따뜻하게 소통하고, 책임감 있게 완성합니다</h2>
+
+        <ul class="about-keywords" aria-label="핵심 키워드">
+          <li>WARM COMMUNICATION</li>
+          <li>RESPONSIBILITY</li>
+          <li>STEADY EXECUTION</li>
+          <li>GROWTH</li>
+        </ul>
+
+        <div class="about-copy">
+          <p>저는 사람들과 편안하게 소통하고, 맡은 일을 책임감 있게 완성하는 사람입니다.</p>
+          <p>다양한 업무 경험을 통해 새로운 환경에 적응하고 실무 역량을 쌓아왔습니다.</p>
+          <p>작은 일에도 정성을 다하고, 함께 일하는 사람들에게 신뢰를 주는 구성원이 되고 싶습니다.</p>
+        </div>
+      </div>
     </section>
 
     <section id="skills">
-      <h2>My Skills</h2>
+      <div class="section-inner">
+        <p class="eyebrow">MY SKILLS</p>
+        <h2 class="section-title">업무 역량</h2>
 
-      <div class="skills-grid">
-        <article>
-          <h3>Programming</h3>
-          <ul>
-            <li>Python</li>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-          </ul>
-        </article>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <span class="card-index" aria-hidden="true">01</span>
+            <h3>문서 작성 및 자료 정리</h3>
+            <p>한글·보고서·안내문 정리 등 기초 문서 업무</p>
+          </article>
 
-        <article>
-          <h3>Development Tools</h3>
-          <ul>
-            <li>Git &amp; GitHub</li>
-            <li>Linux</li>
-            <li>VS Code</li>
-          </ul>
-        </article>
+          <article class="skill-card">
+            <span class="card-index" aria-hidden="true">02</span>
+            <h3>엑셀 및 데이터 관리</h3>
+            <p>데이터 정리 및 집계, 기본 수식 활용</p>
+          </article>
 
-        <article>
-          <h3>Office &amp; Operations</h3>
-          <ul>
-            <li>Excel</li>
-            <li>PowerPoint</li>
-            <li>데이터 정리 및 집계</li>
-            <li>문서 작성 및 업무 프로세스 이해</li>
-          </ul>
-        </article>
+          <article class="skill-card">
+            <span class="card-index" aria-hidden="true">03</span>
+            <h3>행정 업무 및 사무 지원</h3>
+            <p>전자 신청서 접수, 업무 절차 이해, 일정 준수</p>
+          </article>
 
-        <article>
-          <h3>Certifications</h3>
-          <ul>
-            <li>컴퓨터활용능력 1급</li>
-            <li>전산회계 1급</li>
-            <li>전산세무 2급</li>
-            <li>한국사능력검정시험 2급</li>
-            <li>자동차운전면허 2종</li>
-          </ul>
-        </article>
+          <article class="skill-card">
+            <span class="card-index" aria-hidden="true">04</span>
+            <h3>커뮤니케이션 및 협업</h3>
+            <p>원활한 소통, 부서·동료 간 업무 협조</p>
+          </article>
+
+          <article class="skill-card">
+            <span class="card-index" aria-hidden="true">05</span>
+            <h3>IT 및 디지털 도구 활용</h3>
+            <p>Python, HTML·CSS·JS, Git/GitHub, Linux, VS Code 기초 학습</p>
+          </article>
+
+          <article class="skill-card skill-card--cert">
+            <span class="card-index" aria-hidden="true">06</span>
+            <h3>자격증 (Certifications)</h3>
+            <ul class="cert-list">
+              <li>컴퓨터활용능력 1급</li>
+              <li>전산회계 1급</li>
+              <li>전산세무 2급</li>
+              <li>한국사능력검정시험 2급</li>
+              <li>자동차운전면허 2종</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-inner">
+        <p class="eyebrow">EXPERIENCE</p>
+        <h2 class="section-title">경험</h2>
+
+        <ol class="experience-list">
+          <li>
+            <article class="experience-card">
+              <div class="experience-head">
+                <div class="experience-title">
+                  <span class="card-index" aria-hidden="true">01</span>
+                  <h3>온라인 쇼핑몰 운영 근무</h3>
+                </div>
+                <div class="experience-period">
+                  <span class="period-label">근무 기간</span>
+                  <span class="period-value">1년 6개월</span>
+                </div>
+              </div>
+              <dl class="experience-details">
+                <div>
+                  <dt>담당 업무</dt>
+                  <dd>상품 관리, 출고 등 운영 업무</dd>
+                </div>
+                <div>
+                  <dt>습득 역량</dt>
+                  <dd>일정 준수, 책임감 있는 운영 지원</dd>
+                </div>
+              </dl>
+            </article>
+          </li>
+
+          <li>
+            <article class="experience-card">
+              <div class="experience-head">
+                <div class="experience-title">
+                  <span class="card-index" aria-hidden="true">02</span>
+                  <h3>근로복지공단 일경험</h3>
+                </div>
+                <div class="experience-period">
+                  <span class="period-label">근무 기간</span>
+                  <span class="period-value">기간 추후 입력</span>
+                  <span class="period-note">[기간/세부 내용 추후 보완]</span>
+                </div>
+              </div>
+              <dl class="experience-details">
+                <div>
+                  <dt>담당 업무</dt>
+                  <dd>사무행정·전자 신청서 접수 지원</dd>
+                </div>
+                <div>
+                  <dt>습득 역량</dt>
+                  <dd>행정 절차 이해, 협업</dd>
+                </div>
+              </dl>
+            </article>
+          </li>
+
+          <li>
+            <article class="experience-card">
+              <div class="experience-head">
+                <div class="experience-title">
+                  <span class="card-index" aria-hidden="true">03</span>
+                  <h3>시청 업무 경험</h3>
+                </div>
+                <div class="experience-period">
+                  <span class="period-label">근무 기간</span>
+                  <span class="period-value">기간 추후 입력</span>
+                  <span class="period-note">[기간/세부 내용 추후 보완]</span>
+                </div>
+              </div>
+              <dl class="experience-details">
+                <div>
+                  <dt>담당 업무</dt>
+                  <dd>전자 신청서 접수, 전화 응대 등 행정 지원</dd>
+                </div>
+                <div>
+                  <dt>습득 역량</dt>
+                  <dd>원활한 소통, 행정 업무 흐름 이해</dd>
+                </div>
+              </dl>
+            </article>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section id="projects">
-      <h2>My Projects</h2>
-      <div id="project-list"></div>
+      <div class="section-inner">
+        <p class="eyebrow">MY PROJECTS</p>
+        <h2 class="section-title">프로젝트</h2>
 
-      <h3>GitHub Repositories</h3>
-      <div id="github-project-list"></div>
+        <div id="project-list"></div>
+
+        <h3 class="projects-subheading">GitHub Repositories</h3>
+        <div
+          id="repo-filters"
+          class="repo-filters"
+          role="group"
+          aria-label="언어별 저장소 필터"
+        ></div>
+        <div id="github-project-list"></div>
+      </div>
     </section>
 
     <section id="contact">
-      <h2>Contact Me</h2>
-      <p>저에 대해 더 궁금한 점이 있다면 연락해 주세요.</p>
+      <div class="section-inner">
+        <p class="eyebrow">CONTACT ME</p>
+        <h2 class="section-title">연락처</h2>
+        <p class="contact-intro">저에 대해 더 궁금한 점이 있다면 연락해 주세요.</p>
 
-      <ul>
-        <li class="contact-email">
-          <span>Email:</span>
-          <a href="mailto:yseung012@gmail.com">yseung012@gmail.com</a>
-          <button
-            type="button"
-            id="copy-email"
-            class="copy-email-btn"
-            data-email="yseung012@gmail.com"
-            aria-label="이메일 주소 복사"
-          >
-            복사
-          </button>
-        </li>
-        <li class="contact-github">
-          <span>GitHub:</span>
-          <a href="https://github.com/yseung012-alt" target="_blank" rel="noopener noreferrer">
-            GitHub 프로필 바로가기
-          </a>
-        </li>
-      </ul>
+        <ul class="contact-list">
+          <li class="contact-email">
+            <span class="contact-label">Email</span>
+            <a href="mailto:yseung012@gmail.com">yseung012@gmail.com</a>
+            <button
+              type="button"
+              id="copy-email"
+              class="copy-email-btn"
+              data-email="yseung012@gmail.com"
+              aria-label="이메일 주소 복사"
+            >
+              복사
+            </button>
+          </li>
+          <li class="contact-github">
+            <span class="contact-label">GitHub</span>
+            <a href="https://github.com/yseung012-alt" target="_blank" rel="noopener noreferrer">
+              GitHub 프로필 바로가기
+            </a>
+          </li>
+        </ul>
 
-      <form id="contact-form" novalidate>
-        <div>
-          <label for="name">이름</label>
-          <input type="text" id="name" name="name" required>
-        </div>
+        <form id="contact-form" novalidate>
+          <div>
+            <label for="name">이름</label>
+            <input type="text" id="name" name="name" required>
+          </div>
 
-        <div>
-          <label for="email">이메일</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            required
-            aria-describedby="email-feedback"
-            aria-invalid="false"
-          >
-          <p id="email-feedback" class="form-feedback" aria-live="polite"></p>
-        </div>
+          <div>
+            <label for="email">이메일</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              aria-describedby="email-feedback"
+              aria-invalid="false"
+            >
+            <p id="email-feedback" class="form-feedback" aria-live="polite"></p>
+          </div>
 
-        <div>
-          <label for="message">문의 내용</label>
-          <textarea id="message" name="message" required></textarea>
-        </div>
+          <div>
+            <label for="message">문의 내용</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
 
-        <button type="submit">보내기</button>
-      </form>
+          <button type="submit">보내기</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
   </main>
 
@@ -218,6 +339,6 @@
     <p>&copy; 2026 이예승. All rights reserved.</p>
   </footer>
 
-  <script src="js/main.js?v=20261230c"></script>
+  <script src="js/main.js?v=20261230d"></script>
 </body>
 </html>
