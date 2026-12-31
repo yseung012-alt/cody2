@@ -5,8 +5,7 @@
 
 :root {
   /* 글꼴 */
-  --font-sans: "Pretendard Variable", Pretendard, Inter, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 
   /* 텍스트 */
   --color-text: #252724;
@@ -127,6 +126,7 @@ body {
 h1,
 h2,
 h3 {
+  font-family: var(--font-sans);
   color: var(--color-heading);
   letter-spacing: -0.02em;
   line-height: 1.4;
@@ -216,7 +216,7 @@ nav ul li a {
   color: var(--color-muted);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--color-border);
   transition: color 0.2s ease;
@@ -345,10 +345,10 @@ section.show {
 }
 
 .eyebrow {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.30em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-accent-text);
 }
@@ -363,10 +363,11 @@ section.show {
 .card-index {
   display: block;
   margin-bottom: 18px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent-text);
 }
 
@@ -473,12 +474,11 @@ section.show {
 
 .hero-mark {
   margin-top: clamp(48px, 8vh, 84px);
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 10.5vw, 8rem);
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 9vw, 6.8rem);
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.10em;
-  text-indent: 0.10em;
+  letter-spacing: 0.01em;
   color: var(--color-warm-gray);
   user-select: none;
   white-space: nowrap;
@@ -505,10 +505,10 @@ section.show {
 
 .about-keywords li {
   padding: 8px 20px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.01em;
   color: var(--color-accent-text);
   background-color: var(--color-card-bg);
   border: 1px solid var(--color-border);
@@ -609,16 +609,22 @@ section.show {
 }
 
 /* ========================================
-   8. Experience Section
+   8. Experience & Education Section
 ======================================== */
 
-#experience {
+#experience,
+#education {
   padding: var(--spacing-section) 5%;
   background-color: var(--color-surface);
   text-align: center;
 }
 
-.experience-list {
+#education {
+  border-top: 1px solid var(--color-border);
+}
+
+.experience-list,
+.education-list {
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -627,7 +633,8 @@ section.show {
   text-align: left;
 }
 
-.experience-card {
+.experience-card,
+.education-card {
   padding: 28px 26px;
   background-color: var(--color-card-bg);
   border: 1px solid var(--color-border);
@@ -635,13 +642,15 @@ section.show {
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.experience-card:hover {
+.experience-card:hover,
+.education-card:hover {
   transform: translateY(-3px);
   border-color: var(--color-primary);
   box-shadow: var(--shadow-hover);
 }
 
-.experience-head {
+.experience-head,
+.education-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -652,24 +661,28 @@ section.show {
   border-bottom: 1px solid var(--color-border);
 }
 
-.experience-title {
+.experience-title,
+.education-title {
   display: flex;
   align-items: baseline;
   gap: 14px;
   min-width: 0;
 }
 
-.experience-title .card-index {
+.experience-title .card-index,
+.education-title .card-index {
   margin-bottom: 0;
 }
 
-.experience-title h3 {
+.experience-title h3,
+.education-title h3 {
   font-size: 20px;
   font-weight: 700;
   color: var(--color-heading);
 }
 
-.experience-period {
+.experience-period,
+.education-period {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -684,38 +697,31 @@ section.show {
 }
 
 .period-value {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
   color: var(--color-accent-text);
 }
 
-.period-note {
-  padding: 2px 10px;
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--color-muted);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.experience-details {
+.experience-details,
+.education-details {
   display: grid;
   grid-template-columns: 1fr;
   gap: 14px 32px;
 }
 
-.experience-details > div {
+.experience-details > div,
+.education-details > div {
   display: grid;
   grid-template-columns: 74px 1fr;
   gap: 12px;
   align-items: start;
 }
 
-.experience-details dt {
+.experience-details dt,
+.education-details dt {
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -723,7 +729,8 @@ section.show {
   color: var(--color-accent-text);
 }
 
-.experience-details dd {
+.experience-details dd,
+.education-details dd {
   font-size: 15px;
   line-height: 1.75;
   color: var(--color-text);
@@ -752,10 +759,10 @@ section.show {
   margin: 64px auto 0;
   padding-top: 48px;
   border-top: 1px solid var(--color-border);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 22px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--color-heading);
 }
@@ -900,7 +907,7 @@ section.show {
 
 #projects article .project-link::after {
   content: "→";
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1;
 }
@@ -997,10 +1004,10 @@ section.show {
 }
 
 .contact-label {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--color-accent-text);
 }
@@ -1187,7 +1194,7 @@ header.scrolled {
   z-index: 99;
   width: 46px;
   height: 46px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 20px;
   line-height: 1;
   color: var(--color-on-primary);
@@ -1273,7 +1280,7 @@ header.scrolled {
   nav ul li a {
     padding: 4px 0;
     font-size: 12px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.02em;
     border-bottom: none;
   }
 
@@ -1292,6 +1299,7 @@ header.scrolled {
   #about,
   #skills,
   #experience,
+  #education,
   #projects,
   #contact {
     padding: var(--spacing-section) 6%;
