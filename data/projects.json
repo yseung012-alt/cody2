@@ -18,6 +18,6 @@
     "description": "HTML·CSS·JS 반응형 포트폴리오 웹사이트 (GitHub API 연동·다크 모드)",
     "tasks": "HTML·CSS·JavaScript로 반응형 레이아웃·다크 모드·문의 폼 검증을 구현하고, JSON과 GitHub API로 프로젝트 목록을 연동",
     "tech": ["HTML", "CSS", "JavaScript", "GitHub API"],
-    "url": "https://github.com/yseung012-alt/cody2"
+    "url": "https://github.com/yseung012-alt/portfolio"
   }
 ]

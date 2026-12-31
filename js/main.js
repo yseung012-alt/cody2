@@ -199,17 +199,17 @@ const GITHUB_CACHE_KEY = "github_repos_cache";
 
 const FALLBACK_REPOS = [
   {
-    name: "cody1",
+    name: "linux-docker-practice",
     description: "Linux 기본 명령어 · Docker · Nginx 웹서버 실습 기록",
-    html_url: "https://github.com/yseung012-alt/cody1",
+    html_url: "https://github.com/yseung012-alt/linux-docker-practice",
     language: "HTML",
     stargazers_count: 0,
     updated_at: "2026-12-28T16:51:42Z"
   },
   {
-    name: "cody2",
+    name: "portfolio",
     description: "HTML·CSS·JS 반응형 포트폴리오 웹사이트 (GitHub API 연동)",
-    html_url: "https://github.com/yseung012-alt/cody2",
+    html_url: "https://github.com/yseung012-alt/portfolio",
     language: "CSS",
     stargazers_count: 0,
     updated_at: "2026-12-28T16:52:03Z"

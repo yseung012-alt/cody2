@@ -52,7 +52,7 @@ HTML, CSS, JavaScript를 활용해 웹사이트의 구조와 디자인을 구성
 ## 6. 프로젝트 구성
 
 ```text
-cody2/
+portfolio/
 ├── index.html
 ├── css/
 │   └── style.css
@@ -253,7 +253,7 @@ var STATE = {
 
 ## 10. 배포 URL
 
-[사무행정직 지원자 포트폴리오](https://yseung012-alt.github.io/cody2/)
+[사무행정직 지원자 포트폴리오](https://yseung012-alt.github.io/portfolio/)
 
 ## 11. 구현 및 확인 사항
 
