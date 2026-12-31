@@ -537,6 +537,101 @@ section.show {
   margin-bottom: 0;
 }
 
+.about-motto {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--color-primary);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.22rem);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+  text-align: left;
+}
+
+.about-extra {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 780px;
+  margin: 44px auto 0;
+  text-align: left;
+}
+
+.about-block {
+  padding: 26px 24px 24px;
+  background-color: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.about-block-title {
+  margin-bottom: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-heading);
+}
+
+.work-style-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-style-item {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 6px 12px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.work-style-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.work-style-item:last-child {
+  padding-bottom: 0;
+}
+
+.work-style-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.95;
+  color: var(--color-accent-text);
+  word-break: keep-all;
+}
+
+.work-style-item p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--color-text);
+  word-break: keep-all;
+}
+
+.favorite-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.favorite-list li {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
 /* ========================================
    7. Skills Section (CSS Grid)
 ======================================== */
@@ -1313,6 +1408,21 @@ header.scrolled {
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 22px;
+  }
+
+  .about-extra {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .about-block:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-block:last-child .favorite-list {
+    margin: auto 0;
   }
 
   #project-list,
