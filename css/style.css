@@ -5,7 +5,8 @@
 
 :root {
   /* 글꼴 */
-  --font-sans: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: "Gowun Batang", Georgia, serif;
 
   /* 텍스트 */
   --color-text: #252724;
@@ -184,9 +185,10 @@ nav {
 
 nav > a {
   margin-right: auto;
+  font-family: var(--font-display);
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--color-heading);
 }
 
@@ -355,8 +357,10 @@ section.show {
 
 .section-title {
   margin-top: 14px;
+  font-family: var(--font-display);
   font-size: clamp(1.65rem, 3vw, 2.25rem);
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--color-heading);
 }
 
@@ -409,10 +413,11 @@ section.show {
 #hero h1 {
   max-width: 14em;
   margin: 26px auto 24px;
+  font-family: var(--font-display);
   font-size: clamp(1.85rem, 5.4vw, 3.6rem);
   font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: -0.03em;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
   color: var(--color-heading);
   word-break: keep-all;
 }
